@@ -61,7 +61,7 @@ async function sync() {
 
     allResources.forEach(resource => {
       const publicId = resource.public_id;
-      const folder = resource.asset_folder || '';
+      const folder = resource.asset_folder || resource.folder || '';
       
       let category = 'outras';
       if (folder.includes('Brasileirao')) category = 'brasileirao';
