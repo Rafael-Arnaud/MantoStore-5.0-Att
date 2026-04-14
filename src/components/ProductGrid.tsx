@@ -88,6 +88,20 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
           ))}
         </div>
 
+        {hasMore && (
+          <div className="mt-16 flex justify-center">
+            <button
+              onClick={handleLoadMore}
+              className="group relative overflow-hidden rounded-full px-8 py-3 font-heading text-sm font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95"
+            >
+              <span className="absolute inset-0 bg-gradient-gold opacity-100 transition-opacity group-hover:opacity-90"></span>
+              <span className="relative z-10 text-primary-foreground">
+                Carregar Mais Mantos
+              </span>
+            </button>
+          </div>
+        )}
+
         {filteredShirts.length === 0 && (
           <p className="py-12 text-center font-body text-muted-foreground">
             Nenhuma camisa encontrada.
