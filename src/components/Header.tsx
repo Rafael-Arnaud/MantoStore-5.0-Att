@@ -68,5 +68,3 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
 };
 
 export default Header;
-
-export default Header;
