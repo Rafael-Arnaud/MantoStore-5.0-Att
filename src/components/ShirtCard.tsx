@@ -14,9 +14,10 @@ interface Shirt {
 interface ShirtCardProps {
   shirt: Shirt;
   index: number;
+  onRequestClick: (productName: string) => void;
 }
 
-const ShirtCard = memo(({ shirt, index }: ShirtCardProps) => {
+const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
   const [imageError, setImageError] = useState(false);
 
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
