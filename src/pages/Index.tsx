@@ -1,4 +1,5 @@
 import { useState, useCallback } from "react";
+import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProductGrid from "@/components/ProductGrid";
@@ -10,6 +11,16 @@ const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<{ name: string; year?: string } | undefined>();
+
+  const { scrollYProgress } = useScroll();
+  const smoothY = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001
+  });
+
+  const spotlightY = useTransform(smoothY, [0, 1], ["-10%", "80%"]);
+  const spotlightOpacity = useTransform(smoothY, [0, 0.2, 0.8, 1], [0.4, 0.6, 0.6, 0.4]);
 
   const handleOpenForm = useCallback((productName?: string, year?: string) => {
     if (productName) {
@@ -26,17 +37,40 @@ const Index = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
-      <HeroSection onRequestClick={() => handleOpenForm()} />
-      <ProductGrid searchQuery={searchQuery} onRequestClick={handleOpenForm} />
-      <GallerySection />
-      <Footer />
-      <RequestForm 
-        open={formOpen} 
-        onClose={handleCloseForm} 
-        initialProduct={selectedProduct} 
-      />
+    <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
+      {/* Visual background details */}
+      <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-[0.03]" style={{
+          backgroundImage: `linear-gradient(to right, hsl(var(--primary)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary)) 1px, transparent 1px)`,
+          backgroundSize: '40px 40px'
+        }} />
+        
+        {/* Dynamic lighting effects */}
+        <motion.div 
+          style={{ 
+            top: spotlightY,
+            opacity: spotlightOpacity 
+          }}
+          className="absolute left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-primary/20 blur-[150px] rounded-full"
+        />
+        
+        <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-screen bg-gradient-to-t from-primary/5 via-transparent to-transparent" />
+      </div>
+
+      <div className="relative z-10">
+        <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
+        <HeroSection onRequestClick={() => handleOpenForm()} />
+        <ProductGrid searchQuery={searchQuery} onRequestClick={handleOpenForm} />
+        <GallerySection />
+        <Footer />
+        <RequestForm 
+          open={formOpen} 
+          onClose={handleCloseForm} 
+          initialProduct={selectedProduct} 
+        />
+      </div>
     </div>
   );
 };
