@@ -39,6 +39,10 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
     );
   }, [activeCategory, searchQuery, data]);
 
+  useEffect(() => {
+    setVisibleCount(20);
+  }, [activeCategory, searchQuery]);
+
   const displayed = filteredShirts.slice(0, visibleCount);
   const totalCount = filteredShirts.length;
   const hasMore = visibleCount < totalCount;
