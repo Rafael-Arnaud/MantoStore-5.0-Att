@@ -8,8 +8,8 @@ const galleryImages = [
   { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Santos_2526_Home_Player_Version_Jersey_S-4XL", title: "Santos Home" },
   { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Real_Madrid_2526_Home_Jersey_S-4XL", title: "Real Madrid Home" },
   { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Barcelona_2526_Home_Jersey_S-4XL", title: "Barcelona Home" },
-  { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/city-front", title: "Manchester City Home" },
-  { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Vasco_Home_S-4XL", title: "Vasco Home" },
+  { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Flamengo_away_S-4XL", title: "Flamengo Away" },
+  { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Vasco_da_Gama_2526_Home_All_Sponsor_Jersey_S-4XL", title: "Vasco Home" },
   { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Cruzeiro_Home_S-4XL", title: "Cruzeiro Home" },
   { url: "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Bahia_Home_S-4XL", title: "Bahia Home" },
 ];
