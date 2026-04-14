@@ -20,9 +20,12 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
   const [activeCategory, setActiveCategory] = useState<Category>("todas");
   const [visibleCount, setVisibleCount] = useState(20);
 
-  const data = shirtsData as Record<Exclude<Category, "todas">, Array<{
-    id: string; publicId: string; name: string; type: string; year: string; url: string;
-  }>>;
+  const data = useMemo(() => {
+    const { outras, ...rest } = shirtsData as any;
+    return rest as Record<Exclude<Category, "todas">, Array<{
+      id: string; publicId: string; name: string; type: string; year: string; url: string;
+    }>>;
+  }, []);
 
   const filteredShirts = useMemo(() => {
     let shirts: any[] = [];
