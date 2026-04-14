@@ -167,6 +167,22 @@
       "type": "Home",
       "year": "2025/26",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Cruzeiro_Home_S-4XL"
+    },
+    {
+      "id": "inter_home_25",
+      "publicId": "2526_Brazil_Internacional_Home_All_Sponsor_S-4XL",
+      "name": "Internacional 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Brazil_Internacional_Home_All_Sponsor_S-4XL"
+    },
+    {
+      "id": "gremio_third_25",
+      "publicId": "2526_Gremio_third_away_S-4XL",
+      "name": "Grêmio 2025/26 - Third",
+      "type": "Third",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Gremio_third_away_S-4XL"
     }
   ],
   "laliga": [
