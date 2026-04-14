@@ -61,25 +61,25 @@ const Index = () => {
 
       <motion.div 
         initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
+        animate={{ opacity: 1 }}
         transition={{ duration: 1 }}
-        viewport={{ once: true }}
         className="relative z-10"
       >
         <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
         <HeroSection onRequestClick={() => handleOpenForm()} />
-        <div className="container mx-auto px-4 space-y-32 py-20">
+        
+        <div className="space-y-8 md:space-y-16">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            transition={{ duration: 0.8, delay: 0.2 }}
             viewport={{ once: true, margin: "-100px" }}
           >
             <ProductGrid searchQuery={searchQuery} onRequestClick={handleOpenForm} />
           </motion.div>
           
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
             viewport={{ once: true, margin: "-100px" }}
@@ -87,6 +87,7 @@ const Index = () => {
             <GallerySection />
           </motion.div>
         </div>
+
         <Footer />
         <RequestForm 
           open={formOpen} 
