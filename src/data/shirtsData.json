@@ -183,6 +183,22 @@
       "type": "Third",
       "year": "2025/26",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Gremio_third_away_S-4XL"
+    },
+    {
+      "id": "cruzeiro_away_25",
+      "publicId": "2526_Cruzeiro_away_S-4XL",
+      "name": "Cruzeiro 2025/26 - Away",
+      "type": "Away",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Cruzeiro_away_S-4XL"
+    },
+    {
+      "id": "atletico_mg_home_25",
+      "publicId": "2526_Atletico_Mineiro_Home_S-4XL",
+      "name": "Atlético-MG 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Atletico_Mineiro_Home_S-4XL"
     }
   ],
   "laliga": [
@@ -337,6 +353,14 @@
       "type": "Home",
       "year": "2024/25",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/city-front"
+    },
+    {
+      "id": "sevilla_home_25",
+      "publicId": "2526_Sevilla_Home_S-4XL",
+      "name": "Sevilla 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Sevilla_Home_S-4XL"
     }
   ],
   "copa2026": [
@@ -515,6 +539,14 @@
       "type": "Home",
       "year": "2024",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/japan-front"
+    },
+    {
+      "id": "portugal_home_26",
+      "publicId": "portugal-home-front",
+      "name": "Portugal 2026 - Home",
+      "type": "Home",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/portugal-home-front"
     }
   ]
 }
