@@ -14,7 +14,7 @@ const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
 
 interface ProductGridProps {
   searchQuery: string;
-  onRequestClick: (productName: string) => void;
+  onRequestClick: (productName: string, year?: string) => void;
 }
 
 const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
