@@ -1,15 +1,16 @@
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import ShirtCard from "./ShirtCard";
 import shirtsData from "@/data/shirtsData.json";
 
-type Category = "todas" | "brasileirao" | "laliga" | "copa2026";
+type Category = "todas" | "brasileirao" | "laliga" | "copa2026" | "outras";
 
 const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
   { key: "todas", label: "Todas as Camisas", emoji: "👕" },
   { key: "brasileirao", label: "Brasileirão", emoji: "🇧🇷" },
   { key: "laliga", label: "LaLiga", emoji: "🇪🇸" },
   { key: "copa2026", label: "Copa 2026", emoji: "🏆" },
+  { key: "outras", label: "Outras", emoji: "🔥" },
 ];
 
 interface ProductGridProps {
@@ -18,6 +19,7 @@ interface ProductGridProps {
 
 const ProductGrid = ({ searchQuery }: ProductGridProps) => {
   const [activeCategory, setActiveCategory] = useState<Category>("todas");
+  const [visibleCount, setVisibleCount] = useState(20);
 
   const data = shirtsData as Record<Exclude<Category, "todas">, Array<{
     id: string; publicId: string; name: string; type: string; year: string; url: string;
@@ -37,8 +39,17 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
     );
   }, [activeCategory, searchQuery, data]);
 
-  const displayed = filteredShirts;
+  useEffect(() => {
+    setVisibleCount(20);
+  }, [activeCategory, searchQuery]);
+
+  const displayed = filteredShirts.slice(0, visibleCount);
   const totalCount = filteredShirts.length;
+  const hasMore = visibleCount < totalCount;
+
+  const handleLoadMore = () => {
+    setVisibleCount(prev => prev + 20);
+  };
 
   return (
     <section className="py-16 md:py-24" id="camisas">
@@ -80,6 +91,20 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
             <ShirtCard key={shirt.id} shirt={shirt} index={i} />
           ))}
         </div>
+
+        {hasMore && (
+          <div className="mt-16 flex justify-center">
+            <button
+              onClick={handleLoadMore}
+              className="group relative overflow-hidden rounded-full px-8 py-3 font-heading text-sm font-bold uppercase tracking-widest transition-all hover:scale-105 active:scale-95"
+            >
+              <span className="absolute inset-0 bg-gradient-gold opacity-100 transition-opacity group-hover:opacity-90"></span>
+              <span className="relative z-10 text-primary-foreground">
+                Carregar Mais Mantos
+              </span>
+            </button>
+          </div>
+        )}
 
         {filteredShirts.length === 0 && (
           <p className="py-12 text-center font-body text-muted-foreground">
