@@ -40,11 +40,15 @@ const Index = () => {
     <div className="relative min-h-screen bg-background text-foreground overflow-x-hidden">
       {/* Visual background details */}
       <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden">
-        {/* Subtle grid pattern */}
-        <div className="absolute inset-0 opacity-[0.03]" style={{
-          backgroundImage: `linear-gradient(to right, hsl(var(--primary)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary)) 1px, transparent 1px)`,
-          backgroundSize: '40px 40px'
-        }} />
+        {/* Subtle grid pattern with gradient mask */}
+        <div 
+          className="absolute inset-0 opacity-[0.05]" 
+          style={{
+            backgroundImage: `linear-gradient(to right, hsl(var(--primary)) 1px, transparent 1px), linear-gradient(to bottom, hsl(var(--primary)) 1px, transparent 1px)`,
+            backgroundSize: '40px 40px',
+            maskImage: 'radial-gradient(circle at 50% 50%, black, transparent 80%)'
+          }} 
+        />
         
         {/* Dynamic lighting effects */}
         <motion.div 
@@ -52,11 +56,34 @@ const Index = () => {
             top: spotlightY,
             opacity: spotlightOpacity 
           }}
-          className="absolute left-1/2 -translate-x-1/2 w-full max-w-4xl h-[600px] bg-primary/20 blur-[150px] rounded-full"
+          className="absolute left-1/2 -translate-x-1/2 w-[150%] max-w-[1200px] aspect-square bg-primary/20 blur-[180px] rounded-full"
         />
+
+        {/* Floating decorative elements */}
+        {[...Array(6)].map((_, i) => (
+          <motion.div
+            key={i}
+            initial={{ opacity: 0 }}
+            animate={{ 
+              opacity: [0.1, 0.3, 0.1],
+              y: [0, -20, 0],
+              x: [0, 10, 0]
+            }}
+            transition={{
+              duration: 5 + i,
+              repeat: Infinity,
+              delay: i * 0.5
+            }}
+            style={{
+              top: `${15 + i * 15}%`,
+              left: `${10 + (i % 3) * 35}%`,
+            }}
+            className="absolute h-32 w-32 rounded-full bg-primary/5 blur-3xl"
+          />
+        ))}
         
-        <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-primary/5 via-transparent to-transparent" />
-        <div className="absolute bottom-0 left-0 w-full h-screen bg-gradient-to-t from-primary/5 via-transparent to-transparent" />
+        <div className="absolute top-0 left-0 w-full h-screen bg-gradient-to-b from-background via-transparent to-transparent" />
+        <div className="absolute bottom-0 left-0 w-full h-screen bg-gradient-to-t from-background via-transparent to-transparent" />
       </div>
 
       <motion.div 
