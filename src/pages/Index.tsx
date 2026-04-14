@@ -116,7 +116,8 @@ const Index = () => {
           </motion.div>
         </div>
 
-        <Footer />
+          <Footer />
+        </div>
         <RequestForm 
           open={formOpen} 
           onClose={handleCloseForm} 
