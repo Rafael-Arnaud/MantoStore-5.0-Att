@@ -20,10 +20,18 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   });
 
   useEffect(() => {
-    if (initialProduct) {
-      setFormData(prev => ({ ...prev, manto: initialProduct }));
+    if (open) {
+      setStep(1);
+      setFormData(prev => ({
+        ...prev,
+        manto: initialProduct || "",
+        tamanho: "",
+        personalizacao: "",
+        quantidade: "1",
+        observacoes: ""
+      }));
     }
-  }, [initialProduct]);
+  }, [open, initialProduct]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
