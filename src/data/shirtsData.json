@@ -199,6 +199,22 @@
       "type": "Home",
       "year": "2025/26",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Atletico_Mineiro_Home_S-4XL"
+    },
+    {
+      "id": "sao_paulo_home_25",
+      "publicId": "2526_Sao_Paulo_Home_S-4XL",
+      "name": "São Paulo 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Sao_Paulo_Home_S-4XL"
+    },
+    {
+      "id": "corinthians_away_25",
+      "publicId": "2526_Corinthians_Away_S-4XL",
+      "name": "Corinthians 2025/26 - Away",
+      "type": "Away",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Corinthians_Away_S-4XL"
     }
   ],
   "laliga": [
@@ -361,6 +377,14 @@
       "type": "Home",
       "year": "2025/26",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Sevilla_Home_S-4XL"
+    },
+    {
+      "id": "atletico_madrid_home_25",
+      "publicId": "2526_Atletico_Madrid_Home_S-4XL",
+      "name": "Atlético Madrid 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Atletico_Madrid_Home_S-4XL"
     }
   ],
   "copa2026": [
@@ -547,6 +571,14 @@
       "type": "Home",
       "year": "2026",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/portugal-home-front"
+    },
+    {
+      "id": "germany_home_26",
+      "publicId": "germany-home-front",
+      "name": "Alemanha 2026 - Home",
+      "type": "Home",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/germany-home-front"
     }
   ]
 }
