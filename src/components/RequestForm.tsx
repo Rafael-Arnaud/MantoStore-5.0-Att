@@ -5,16 +5,17 @@ import { X } from "lucide-react";
 interface RequestFormProps {
   open: boolean;
   onClose: () => void;
+  initialProduct?: string;
 }
 
-const RequestForm = ({ open, onClose }: RequestFormProps) => {
+const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
-    categoria: "",
-    time: "",
-    nome: "",
-    numero: "",
+    manto: initialProduct || "",
     tamanho: "",
+    personalizacao: "",
+    quantidade: "1",
+    categoria: "",
     observacoes: "",
   });
 
@@ -23,18 +24,19 @@ const RequestForm = ({ open, onClose }: RequestFormProps) => {
   };
 
   const handleWhatsApp = () => {
-    if (!formData.categoria || !formData.time || !formData.tamanho) {
+    if (!formData.manto || !formData.tamanho) {
       return;
     }
-    const msg = `Olá! Gostaria de solicitar um manto:\n\n` +
-      `📂 Categoria: ${formData.categoria}\n` +
-      `⚽ Time: ${formData.time}\n` +
-      `👕 Tamanho: ${formData.tamanho}\n` +
-      (formData.nome ? `✍️ Nome: ${formData.nome}\n` : "") +
-      (formData.numero ? `🔢 Número: ${formData.numero}\n` : "") +
-      (formData.observacoes ? `📝 Obs: ${formData.observacoes}` : "");
     
-    const whatsappUrl = `https://wa.me/5500000000000?text=${encodeURIComponent(msg)}`;
+    const personalizacao = formData.personalizacao || "Sem personalização";
+    
+    const msg = `Olá! Tenho interesse em um manto:\n` +
+      `Manto: ${formData.manto}\n` +
+      `Tamanho: ${formData.tamanho}\n` +
+      `Personalização: ${personalizacao}\n` +
+      `Quantidade: ${formData.quantidade}`;
+    
+    const whatsappUrl = `https://wa.me/558185402833?text=${encodeURIComponent(msg)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     onClose();
   };
