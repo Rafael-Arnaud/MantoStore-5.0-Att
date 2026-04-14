@@ -3,13 +3,14 @@ import { motion } from "framer-motion";
 import ShirtCard from "./ShirtCard";
 import shirtsData from "@/data/shirtsData.json";
 
-type Category = "todas" | "brasileirao" | "laliga" | "copa2026";
+type Category = "todas" | "brasileirao" | "laliga" | "copa2026" | "outras";
 
 const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
   { key: "todas", label: "Todas as Camisas", emoji: "👕" },
   { key: "brasileirao", label: "Brasileirão", emoji: "🇧🇷" },
   { key: "laliga", label: "LaLiga", emoji: "🇪🇸" },
   { key: "copa2026", label: "Copa 2026", emoji: "🏆" },
+  { key: "outras", label: "Outras", emoji: "🔥" },
 ];
 
 interface ProductGridProps {
