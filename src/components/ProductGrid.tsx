@@ -38,6 +38,7 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
   }, [activeCategory, searchQuery, data]);
 
   const displayed = filteredShirts;
+  const totalCount = filteredShirts.length;
 
   return (
     <section className="py-16 md:py-24" id="camisas">
@@ -52,7 +53,7 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
             Nossa <span className="text-gradient-gold">Coleção</span>
           </h2>
           <p className="font-body text-muted-foreground">
-            Escolha a liga e encontre o manto perfeito
+            Explore {totalCount} mantos disponíveis em nosso catálogo completo
           </p>
         </motion.div>
 
@@ -74,7 +75,7 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
         </div>
 
         {/* Grid */}
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-6">
           {displayed.map((shirt, i) => (
             <ShirtCard key={shirt.id} shirt={shirt} index={i} />
           ))}
