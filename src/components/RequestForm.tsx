@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { X } from "lucide-react";
+import { X, ShoppingBag } from "lucide-react";
 
 interface RequestFormProps {
   open: boolean;
@@ -18,6 +18,12 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     categoria: "",
     observacoes: "",
   });
+
+  useEffect(() => {
+    if (initialProduct) {
+      setFormData(prev => ({ ...prev, manto: initialProduct }));
+    }
+  }, [initialProduct]);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -85,26 +91,40 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 <div className="flex flex-col gap-4">
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Categoria
+                      Manto / Time / Seleção
+                    </label>
+                    <input
+                      name="manto"
+                      placeholder="Ex: Flamengo, Barcelona, Brasil"
+                      value={formData.manto}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Quantidade
+                    </label>
+                    <input
+                      type="number"
+                      name="quantidade"
+                      min="1"
+                      value={formData.quantidade}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Categoria (Opcional)
                     </label>
                     <select name="categoria" value={formData.categoria} onChange={handleChange} className={inputClass}>
                       <option value="">Selecione</option>
                       <option value="Brasileirão">Brasileirão</option>
                       <option value="LaLiga">LaLiga</option>
                       <option value="Copa 2026">Copa 2026</option>
+                      <option value="Outros">Outros</option>
                     </select>
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Time / Seleção
-                    </label>
-                    <input
-                      name="time"
-                      placeholder="Ex: Flamengo, Barcelona, Brasil"
-                      value={formData.time}
-                      onChange={handleChange}
-                      className={inputClass}
-                    />
                   </div>
                 </div>
               )}
@@ -124,15 +144,15 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   </div>
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Nome na camisa (opcional)
+                      Personalização (Nome/Número)
                     </label>
-                    <input name="nome" placeholder="Ex: Neymar" value={formData.nome} onChange={handleChange} className={inputClass} />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Número (opcional)
-                    </label>
-                    <input name="numero" placeholder="Ex: 10" value={formData.numero} onChange={handleChange} className={inputClass} />
+                    <input 
+                      name="personalizacao" 
+                      placeholder="Ex: Neymar Jr #10 (Opcional)" 
+                      value={formData.personalizacao} 
+                      onChange={handleChange} 
+                      className={inputClass} 
+                    />
                   </div>
                 </div>
               )}
@@ -155,11 +175,10 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   <div className="rounded-lg border border-gold-subtle bg-background p-4">
                     <h4 className="mb-2 font-heading text-sm font-bold text-foreground">Resumo do pedido</h4>
                     <div className="space-y-1 font-body text-xs text-muted-foreground">
-                      <p>Categoria: <span className="text-foreground">{formData.categoria || "—"}</span></p>
-                      <p>Time: <span className="text-foreground">{formData.time || "—"}</span></p>
+                      <p>Manto: <span className="text-foreground">{formData.manto || "—"}</span></p>
                       <p>Tamanho: <span className="text-foreground">{formData.tamanho || "—"}</span></p>
-                      {formData.nome && <p>Nome: <span className="text-foreground">{formData.nome}</span></p>}
-                      {formData.numero && <p>Número: <span className="text-foreground">{formData.numero}</span></p>}
+                      <p>Personalização: <span className="text-foreground">{formData.personalizacao || "Sem personalização"}</span></p>
+                      <p>Quantidade: <span className="text-foreground">{formData.quantidade}</span></p>
                     </div>
                   </div>
                 </div>
@@ -178,7 +197,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
               {step < 3 ? (
                 <button
                   onClick={() => setStep(step + 1)}
-                  disabled={(step === 1 && (!formData.categoria || !formData.time)) || (step === 2 && !formData.tamanho)}
+                  disabled={(step === 1 && !formData.manto) || (step === 2 && !formData.tamanho)}
                   className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
                 >
                   Próximo
@@ -186,9 +205,9 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
               ) : (
                 <button
                   onClick={handleWhatsApp}
-                  className="flex-1 rounded-full bg-whatsapp py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground"
+                  className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
                 >
-                  Enviar via WhatsApp
+                  Solicitar Manto via WhatsApp
                 </button>
               )}
             </div>
