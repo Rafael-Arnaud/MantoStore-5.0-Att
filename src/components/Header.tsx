@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, MessageCircle, Instagram } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   onSearch: (query: string) => void;
@@ -9,11 +10,18 @@ interface HeaderProps {
 
 const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
-        <div className="flex shrink-0 items-center gap-3">
+        <div 
+          onClick={() => {
+            window.scrollTo({ top: 0, behavior: "smooth" });
+            navigate("/");
+          }}
+          className="flex shrink-0 cursor-pointer items-center gap-3 transition-opacity hover:opacity-80"
+        >
           <img src={logo} alt="Manto Store" className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12" />
           <span className="hidden font-heading text-lg font-bold tracking-wide text-foreground sm:block md:text-xl">
             MANTO <span className="text-gradient-gold">STORE</span>
