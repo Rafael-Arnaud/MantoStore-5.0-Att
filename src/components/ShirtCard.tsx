@@ -49,7 +49,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
         ) : (
           <div 
             className="h-full w-full cursor-zoom-in overflow-hidden"
-            onClick={() => setIsZoomed(true)}
+            onClick={() => toggleZoom(true)}
           >
             <motion.img
               layoutId={`shirt-img-${shirt.id}`}
@@ -79,7 +79,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-10"
-            onClick={() => setIsZoomed(false)}
+            onClick={() => toggleZoom(false)}
           >
             <motion.button
               initial={{ opacity: 0, scale: 0.5 }}
@@ -88,7 +88,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
               className="absolute right-4 top-4 z-[110] rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20"
               onClick={(e) => {
                 e.stopPropagation();
-                setIsZoomed(false);
+                toggleZoom(false);
               }}
             >
               <X size={24} />
