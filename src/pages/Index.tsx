@@ -93,7 +93,8 @@ const Index = () => {
         className="relative z-10"
       >
         <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
-        <HeroSection onRequestClick={() => handleOpenForm()} />
+        <div className="pt-16 md:pt-20">
+          <HeroSection onRequestClick={() => handleOpenForm()} />
         
         <div className="space-y-8 md:space-y-16">
           <motion.div
@@ -115,7 +116,8 @@ const Index = () => {
           </motion.div>
         </div>
 
-        <Footer />
+          <Footer />
+        </div>
         <RequestForm 
           open={formOpen} 
           onClose={handleCloseForm} 

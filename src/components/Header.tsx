@@ -13,7 +13,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const navigate = useNavigate();
 
   return (
-    <header className="sticky top-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
+    <header className="fixed top-0 left-0 right-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
         <div 
           onClick={() => {
