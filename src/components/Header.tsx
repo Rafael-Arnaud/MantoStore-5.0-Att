@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Search, MessageCircle, Instagram } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
+import { useNavigate } from "react-router-dom";
 
 interface HeaderProps {
   onSearch: (query: string) => void;
@@ -9,6 +10,7 @@ interface HeaderProps {
 
 const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const navigate = useNavigate();
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
