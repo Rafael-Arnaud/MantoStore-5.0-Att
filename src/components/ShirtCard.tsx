@@ -42,7 +42,8 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             className="h-full w-full cursor-zoom-in overflow-hidden"
             onClick={() => setIsZoomed(true)}
           >
-            <img
+            <motion.img
+              layoutId={`shirt-img-${shirt.id}`}
               src={shirt.url}
               alt={shirt.name}
               className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
