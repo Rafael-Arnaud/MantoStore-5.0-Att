@@ -23,54 +23,70 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
 
   const toggleZoom = (val: boolean) => {
     setIsZoomed(val);
-    if (val) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "unset";
-    }
+    document.body.style.overflow = val ? "hidden" : "unset";
   };
 
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
 
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: (index % 4) * 0.1, duration: 0.4 }}
-      whileHover={{ y: -6 }}
-      className="group cursor-pointer overflow-hidden rounded-xl border border-gold-subtle bg-card transition-all duration-300 hover:border-primary hover:glow-gold"
-    >
-      <div className="relative aspect-[3/4] overflow-hidden bg-foreground/5">
-        {imageError ? (
-          <div className="flex h-full items-center justify-center bg-secondary">
-            <span className="text-sm text-muted-foreground">Imagem indisponível</span>
-          </div>
-        ) : (
-          <div 
-            className="h-full w-full cursor-zoom-in overflow-hidden"
-            onClick={() => toggleZoom(true)}
-          >
-            <motion.img
-              layoutId={`shirt-img-${shirt.id}`}
-              src={shirt.url}
-              alt={shirt.name}
-              className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
-              onError={() => setImageError(true)}
-              loading="lazy"
-              decoding="async"
-            />
-            <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
-              <span className="rounded-full bg-primary/20 p-2 text-primary-foreground backdrop-blur-sm">
-                <ZoomIn size={18} />
-              </span>
+    <>
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: (index % 4) * 0.1, duration: 0.4 }}
+        whileHover={{ y: -6 }}
+        className="group cursor-pointer overflow-hidden rounded-xl border border-gold-subtle bg-card transition-all duration-300 hover:border-primary hover:glow-gold"
+      >
+        <div className="relative aspect-[3/4] overflow-hidden bg-foreground/5">
+          {imageError ? (
+            <div className="flex h-full items-center justify-center bg-secondary">
+              <span className="text-sm text-muted-foreground">Imagem indisponível</span>
             </div>
+          ) : (
+            <div
+              className="h-full w-full cursor-zoom-in overflow-hidden"
+              onClick={() => toggleZoom(true)}
+            >
+              <img
+                src={shirt.url}
+                alt={shirt.name}
+                className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
+                onError={() => setImageError(true)}
+                loading="lazy"
+                decoding="async"
+              />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="rounded-full bg-primary/20 p-2 text-primary-foreground backdrop-blur-sm">
+                  <ZoomIn size={18} />
+                </span>
+              </div>
+            </div>
+          )}
+          <span className="absolute left-3 top-3 rounded-full bg-gradient-gold px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
+            {shirt.type}
+          </span>
+        </div>
+
+        <div className="flex flex-col gap-2 p-4">
+          <h3 className="line-clamp-2 font-heading text-sm font-semibold leading-tight text-foreground">
+            {shirt.name}
+          </h3>
+          <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
+          <div className="mt-1 flex items-center justify-between">
+            <span className="font-heading text-lg font-bold text-primary">
+              R$ {price}
+            </span>
+            <button
+              onClick={() => onRequestClick(shirt.name, shirt.year)}
+              className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
+            >
+              <ShoppingBag size={12} />
+              Solicitar Manto
+            </button>
           </div>
-        )}
-        <span className="absolute left-3 top-3 rounded-full bg-gradient-gold px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
-          {shirt.type}
-        </span>
-      </div>
+        </div>
+      </motion.div>
 
       <AnimatePresence>
         {isZoomed && (
@@ -78,6 +94,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 backdrop-blur-sm md:p-10"
             onClick={() => toggleZoom(false)}
           >
@@ -93,19 +110,18 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             >
               <X size={24} />
             </motion.button>
-            
+
             <motion.img
-              layoutId={`shirt-img-${shirt.id}`}
               src={shirt.url}
               alt={shirt.name}
-              initial={{ scale: 0.8, opacity: 0 }}
+              initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.8, opacity: 0 }}
+              exit={{ scale: 0.7, opacity: 0 }}
               transition={{ type: "spring", damping: 25, stiffness: 200 }}
-              className="max-h-full max-w-full rounded-lg object-contain shadow-2xl"
+              className="max-h-[80vh] max-w-full rounded-lg object-contain shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             />
-            
+
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
@@ -120,26 +136,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
           </motion.div>
         )}
       </AnimatePresence>
-
-      <div className="flex flex-col gap-2 p-4">
-        <h3 className="line-clamp-2 font-heading text-sm font-semibold leading-tight text-foreground">
-          {shirt.name}
-        </h3>
-        <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
-        <div className="mt-1 flex items-center justify-between">
-          <span className="font-heading text-lg font-bold text-primary">
-            R$ {price}
-          </span>
-          <button 
-            onClick={() => onRequestClick(shirt.name, shirt.year)}
-            className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
-          >
-            <ShoppingBag size={12} />
-            Solicitar Manto
-          </button>
-        </div>
-      </div>
-    </motion.div>
+    </>
   );
 });
 
