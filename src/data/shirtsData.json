@@ -297,6 +297,22 @@
       "type": "Retro",
       "year": "90s",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Retro1920_Barcelona_home"
+    },
+    {
+      "id": "madrid_home_25",
+      "publicId": "Real_Madrid_2526_Home_Jersey_S-4XL",
+      "name": "Real Madrid 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Real_Madrid_2526_Home_Jersey_S-4XL"
+    },
+    {
+      "id": "barca_home_25",
+      "publicId": "Barcelona_2526_Home_Jersey_S-4XL",
+      "name": "Barcelona 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Barcelona_2526_Home_Jersey_S-4XL"
     }
   ],
   "copa2026": [
@@ -443,6 +459,22 @@
       "type": "Away",
       "year": "2026",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/brasil-away-front"
+    },
+    {
+      "id": "italy_home_26",
+      "publicId": "italy-home-front",
+      "name": "Itália 2026 - Home",
+      "type": "Home",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/italy-home-front"
+    },
+    {
+      "id": "france_home_26",
+      "publicId": "france-home-front",
+      "name": "França 2026 - Home",
+      "type": "Home",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/france-home-front"
     }
   ]
 }
