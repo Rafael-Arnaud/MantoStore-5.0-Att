@@ -21,6 +21,15 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
   const [imageError, setImageError] = useState(false);
   const [isZoomed, setIsZoomed] = useState(false);
 
+  const toggleZoom = (val: boolean) => {
+    setIsZoomed(val);
+    if (val) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+  };
+
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
 
   return (
