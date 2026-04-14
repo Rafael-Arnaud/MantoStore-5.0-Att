@@ -12,24 +12,24 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
     manto: initialProduct || "",
+    ano: "",
     tamanho: "",
-    personalizacao: "",
-    quantidade: "1",
-    categoria: "",
-    observacoes: "",
+    personalizar: null as "sim" | "não" | null,
+    nome: "",
+    numero: "",
   });
 
   useEffect(() => {
     if (open) {
       setStep(1);
-      setFormData(prev => ({
-        ...prev,
+      setFormData({
         manto: initialProduct || "",
+        ano: "",
         tamanho: "",
-        personalizacao: "",
-        quantidade: "1",
-        observacoes: ""
-      }));
+        personalizar: null,
+        nome: "",
+        numero: "",
+      });
     }
   }, [open, initialProduct]);
 
@@ -42,17 +42,35 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       return;
     }
     
-    const personalizacao = formData.personalizacao || "Sem personalização";
+    const personalizacaoStr = formData.personalizar === "sim" 
+      ? `Sim\nNome: ${formData.nome}\nNúmero: ${formData.numero}`
+      : "Não";
     
-    const msg = `Olá! Tenho interesse em um manto:\n` +
+    const msg = `Olá! Tenho interesse em um manto:\n\n` +
       `Manto: ${formData.manto}\n` +
+      `Ano: ${formData.ano}\n` +
       `Tamanho: ${formData.tamanho}\n` +
-      `Personalização: ${personalizacao}\n` +
-      `Quantidade: ${formData.quantidade}`;
+      `Personalização: ${personalizacaoStr}`;
     
     const whatsappUrl = `https://wa.me/558185402833?text=${encodeURIComponent(msg)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     onClose();
+  };
+
+  const nextStep = () => {
+    if (step === 3 && formData.personalizar === "não") {
+      setStep(5);
+    } else {
+      setStep(step + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (step === 5 && formData.personalizar === "não") {
+      setStep(3);
+    } else {
+      setStep(step - 1);
+    }
   };
 
   const inputClass =
