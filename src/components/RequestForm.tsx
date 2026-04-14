@@ -5,31 +5,31 @@ import { X, ShoppingBag } from "lucide-react";
 interface RequestFormProps {
   open: boolean;
   onClose: () => void;
-  initialProduct?: string;
+  initialProduct?: { name: string; year?: string };
 }
 
 const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
-    manto: initialProduct || "",
+    manto: initialProduct?.name || "",
+    ano: initialProduct?.year || "",
     tamanho: "",
-    personalizacao: "",
-    quantidade: "1",
-    categoria: "",
-    observacoes: "",
+    personalizar: null as "sim" | "não" | null,
+    nome: "",
+    numero: "",
   });
 
   useEffect(() => {
     if (open) {
       setStep(1);
-      setFormData(prev => ({
-        ...prev,
-        manto: initialProduct || "",
+      setFormData({
+        manto: initialProduct?.name || "",
+        ano: initialProduct?.year || "",
         tamanho: "",
-        personalizacao: "",
-        quantidade: "1",
-        observacoes: ""
-      }));
+        personalizar: null,
+        nome: "",
+        numero: "",
+      });
     }
   }, [open, initialProduct]);
 
@@ -42,17 +42,35 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       return;
     }
     
-    const personalizacao = formData.personalizacao || "Sem personalização";
+    const personalizacaoStr = formData.personalizar === "sim" 
+      ? `Sim\nNome: ${formData.nome}\nNúmero: ${formData.numero}`
+      : "Não";
     
-    const msg = `Olá! Tenho interesse em um manto:\n` +
+    const msg = `Olá! Tenho interesse em um manto:\n\n` +
       `Manto: ${formData.manto}\n` +
+      `Ano: ${formData.ano}\n` +
       `Tamanho: ${formData.tamanho}\n` +
-      `Personalização: ${personalizacao}\n` +
-      `Quantidade: ${formData.quantidade}`;
+      `Personalização: ${personalizacaoStr}`;
     
     const whatsappUrl = `https://wa.me/558185402833?text=${encodeURIComponent(msg)}`;
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     onClose();
+  };
+
+  const nextStep = () => {
+    if (step === 3 && formData.personalizar === "não") {
+      setStep(5);
+    } else {
+      setStep(step + 1);
+    }
+  };
+
+  const prevStep = () => {
+    if (step === 5 && formData.personalizar === "não") {
+      setStep(3);
+    } else {
+      setStep(step - 1);
+    }
   };
 
   const inputClass =
@@ -84,7 +102,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
 
             {/* Progress */}
             <div className="flex gap-1.5 px-6 pt-4">
-              {[1, 2, 3].map((s) => (
+              {[1, 2, 3, 4, 5].map((s) => (
                 <div
                   key={s}
                   className={`h-1 flex-1 rounded-full transition-colors ${
@@ -111,28 +129,15 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   </div>
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Quantidade
+                      Ano do Manto
                     </label>
                     <input
-                      type="number"
-                      name="quantidade"
-                      min="1"
-                      value={formData.quantidade}
+                      name="ano"
+                      placeholder="Ex: 24/25, 2022, Retrô"
+                      value={formData.ano}
                       onChange={handleChange}
                       className={inputClass}
                     />
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Categoria (Opcional)
-                    </label>
-                    <select name="categoria" value={formData.categoria} onChange={handleChange} className={inputClass}>
-                      <option value="">Selecione</option>
-                      <option value="Brasileirão">Brasileirão</option>
-                      <option value="LaLiga">LaLiga</option>
-                      <option value="Copa 2026">Copa 2026</option>
-                      <option value="Outros">Outros</option>
-                    </select>
                   </div>
                 </div>
               )}
@@ -143,24 +148,21 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Tamanho
                     </label>
-                    <select name="tamanho" value={formData.tamanho} onChange={handleChange} className={inputClass}>
-                      <option value="">Selecione</option>
-                      {["P", "M", "G", "GG", "XGG"].map((t) => (
-                        <option key={t} value={t}>{t}</option>
+                    <div className="grid grid-cols-3 gap-2">
+                      {["P", "M", "G", "GG", "XGG", "Infantil"].map((t) => (
+                        <button
+                          key={t}
+                          onClick={() => setFormData({ ...formData, tamanho: t })}
+                          className={`rounded-lg border py-3 text-center text-sm font-medium transition-all ${
+                            formData.tamanho === t
+                              ? "border-primary bg-primary/10 text-primary"
+                              : "border-gold-subtle hover:border-primary"
+                          }`}
+                        >
+                          {t}
+                        </button>
                       ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Personalização (Nome/Número)
-                    </label>
-                    <input 
-                      name="personalizacao" 
-                      placeholder="Ex: Neymar Jr #10 (Opcional)" 
-                      value={formData.personalizacao} 
-                      onChange={handleChange} 
-                      className={inputClass} 
-                    />
+                    </div>
                   </div>
                 </div>
               )}
@@ -168,27 +170,90 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
               {step === 3 && (
                 <div className="flex flex-col gap-4">
                   <div>
-                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
-                      Observações (opcional)
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
+                      Deseja personalização? (Nome e Número)
                     </label>
-                    <textarea
-                      name="observacoes"
-                      rows={4}
-                      placeholder="Algo mais que devemos saber?"
-                      value={formData.observacoes}
+                    <div className="flex gap-4 pt-2">
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, personalizar: "sim" });
+                          nextStep();
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.personalizar === "sim"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">SIM</span>
+                        <span className="text-xs text-muted-foreground">+ R$ 20,00</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, personalizar: "não", nome: "", numero: "" });
+                          setStep(5);
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.personalizar === "não"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">NÃO</span>
+                        <span className="text-xs text-muted-foreground">Sem custo</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {step === 4 && (
+                <div className="flex flex-col gap-4">
+                  <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Nome para o Manto
+                    </label>
+                    <input
+                      name="nome"
+                      placeholder="Ex: NEYMAR JR"
+                      value={formData.nome}
                       onChange={handleChange}
                       className={inputClass}
                     />
                   </div>
+                  <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
+                      Número
+                    </label>
+                    <input
+                      name="numero"
+                      placeholder="Ex: 10"
+                      value={formData.numero}
+                      onChange={handleChange}
+                      className={inputClass}
+                    />
+                  </div>
+                </div>
+              )}
+
+              {step === 5 && (
+                <div className="flex flex-col gap-4">
                   <div className="rounded-lg border border-gold-subtle bg-background p-4">
-                    <h4 className="mb-2 font-heading text-sm font-bold text-foreground">Resumo do pedido</h4>
-                    <div className="space-y-1 font-body text-xs text-muted-foreground">
+                    <h4 className="mb-2 font-heading text-sm font-bold text-foreground">Resumo do seu Manto</h4>
+                    <div className="space-y-1 font-body text-sm text-muted-foreground">
                       <p>Manto: <span className="text-foreground">{formData.manto || "—"}</span></p>
+                      <p>Ano: <span className="text-foreground">{formData.ano || "—"}</span></p>
                       <p>Tamanho: <span className="text-foreground">{formData.tamanho || "—"}</span></p>
-                      <p>Personalização: <span className="text-foreground">{formData.personalizacao || "Sem personalização"}</span></p>
-                      <p>Quantidade: <span className="text-foreground">{formData.quantidade}</span></p>
+                      <p>Personalização: <span className="text-foreground">
+                        {formData.personalizar === "sim" 
+                          ? `Sim (${formData.nome || "A definir"}, #${formData.numero || "—"})` 
+                          : "Não"}
+                      </span></p>
                     </div>
                   </div>
+                  <p className="text-center text-[10px] text-muted-foreground">
+                    Ao clicar abaixo, você será redirecionado para o WhatsApp para finalizar seu pedido com nossa equipe.
+                  </p>
                 </div>
               )}
             </div>
@@ -196,27 +261,29 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
             <div className="flex gap-3 border-t border-gold-subtle p-6">
               {step > 1 && (
                 <button
-                  onClick={() => setStep(step - 1)}
+                  onClick={prevStep}
                   className="flex-1 rounded-full border border-gold-subtle py-3 font-heading text-xs font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary"
                 >
                   Voltar
                 </button>
               )}
-              {step < 3 ? (
-                <button
-                  onClick={() => setStep(step + 1)}
-                  disabled={(step === 1 && !formData.manto) || (step === 2 && !formData.tamanho)}
-                  className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
-                >
-                  Próximo
-                </button>
-              ) : (
-                <button
-                  onClick={handleWhatsApp}
-                  className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
-                >
-                  Solicitar Manto via WhatsApp
-                </button>
+              {step !== 3 && (
+                step < 5 ? (
+                  <button
+                    onClick={nextStep}
+                    disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 2 && !formData.tamanho) || (step === 4 && (!formData.nome || !formData.numero))}
+                    className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
+                  >
+                    Próximo
+                  </button>
+                ) : (
+                  <button
+                    onClick={handleWhatsApp}
+                    className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                  >
+                    Solicitar via WhatsApp
+                  </button>
+                )
               )}
             </div>
           </motion.div>

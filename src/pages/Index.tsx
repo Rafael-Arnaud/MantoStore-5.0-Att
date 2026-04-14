@@ -9,10 +9,14 @@ import Footer from "@/components/Footer";
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
-  const [selectedProduct, setSelectedProduct] = useState<string | undefined>();
+  const [selectedProduct, setSelectedProduct] = useState<{ name: string; year?: string } | undefined>();
 
-  const handleOpenForm = useCallback((productName?: string) => {
-    setSelectedProduct(productName);
+  const handleOpenForm = useCallback((productName?: string, year?: string) => {
+    if (productName) {
+      setSelectedProduct({ name: productName, year });
+    } else {
+      setSelectedProduct(undefined);
+    }
     setFormOpen(true);
   }, []);
 
