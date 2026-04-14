@@ -14,7 +14,7 @@ interface Shirt {
 interface ShirtCardProps {
   shirt: Shirt;
   index: number;
-  onRequestClick: (productName: string) => void;
+  onRequestClick: (productName: string, year?: string) => void;
 }
 
 const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
