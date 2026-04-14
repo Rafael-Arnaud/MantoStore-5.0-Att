@@ -91,7 +91,7 @@ const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
         {/* Grid */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-6">
           {displayed.map((shirt, i) => (
-            <ShirtCard key={shirt.id} shirt={shirt} index={i} />
+            <ShirtCard key={shirt.id} shirt={shirt} index={i} onRequestClick={onRequestClick} />
           ))}
         </div>
 
