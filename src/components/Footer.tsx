@@ -23,6 +23,8 @@ const Footer = () => {
               <li className="cursor-pointer transition-colors hover:text-primary">Brasileirão</li>
               <li className="cursor-pointer transition-colors hover:text-primary">LaLiga</li>
               <li className="cursor-pointer transition-colors hover:text-primary">Copa 2026</li>
+              <li className="cursor-pointer transition-colors hover:text-primary underline decoration-gold-subtle underline-offset-4">Lista de Imagens</li>
+
             </ul>
           </div>
 
