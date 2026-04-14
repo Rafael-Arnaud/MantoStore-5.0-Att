@@ -19,6 +19,7 @@ interface ProductGridProps {
 
 const ProductGrid = ({ searchQuery }: ProductGridProps) => {
   const [activeCategory, setActiveCategory] = useState<Category>("todas");
+  const [visibleCount, setVisibleCount] = useState(20);
 
   const data = shirtsData as Record<Exclude<Category, "todas">, Array<{
     id: string; publicId: string; name: string; type: string; year: string; url: string;
@@ -38,8 +39,13 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
     );
   }, [activeCategory, searchQuery, data]);
 
-  const displayed = filteredShirts;
+  const displayed = filteredShirts.slice(0, visibleCount);
   const totalCount = filteredShirts.length;
+  const hasMore = visibleCount < totalCount;
+
+  const handleLoadMore = () => {
+    setVisibleCount(prev => prev + 20);
+  };
 
   return (
     <section className="py-16 md:py-24" id="camisas">
