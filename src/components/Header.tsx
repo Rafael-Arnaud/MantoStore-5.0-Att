@@ -85,7 +85,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
             className="overflow-hidden border-t border-gold-subtle md:hidden"
           >
             <div className="container flex flex-col gap-4 py-4">
-              {["Início", "Camisas", "Copa 2026", "Contato"].map((item) => (
+              {["Início", "Camisas", "Galeria", "Copa 2026", "Contato"].map((item) => (
                 <a
                   key={item}
                   href={`#${item.toLowerCase().replace(" ", "")}`}
