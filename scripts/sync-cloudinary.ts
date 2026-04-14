@@ -28,6 +28,7 @@ async function sync() {
     do {
       const result = await cloudinary.api.resources({
         type: 'upload',
+        prefix: '',
         max_results: 500,
         next_cursor: nextCursor,
       });
