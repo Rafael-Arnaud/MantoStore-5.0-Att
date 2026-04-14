@@ -3,14 +3,13 @@ import { motion } from "framer-motion";
 import ShirtCard from "./ShirtCard";
 import shirtsData from "@/data/shirtsData.json";
 
-type Category = "todas" | "brasileirao" | "laliga" | "copa2026" | "outras";
+type Category = "todas" | "brasileirao" | "laliga" | "copa2026";
 
 const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
   { key: "todas", label: "Todas as Camisas", emoji: "👕" },
   { key: "brasileirao", label: "Brasileirão", emoji: "🇧🇷" },
   { key: "laliga", label: "LaLiga", emoji: "🇪🇸" },
   { key: "copa2026", label: "Copa 2026", emoji: "🏆" },
-  { key: "outras", label: "Outras", emoji: "🔥" },
 ];
 
 interface ProductGridProps {
@@ -21,9 +20,12 @@ const ProductGrid = ({ searchQuery }: ProductGridProps) => {
   const [activeCategory, setActiveCategory] = useState<Category>("todas");
   const [visibleCount, setVisibleCount] = useState(20);
 
-  const data = shirtsData as Record<Exclude<Category, "todas">, Array<{
-    id: string; publicId: string; name: string; type: string; year: string; url: string;
-  }>>;
+  const data = useMemo(() => {
+    const { outras, ...rest } = shirtsData as any;
+    return rest as Record<Exclude<Category, "todas">, Array<{
+      id: string; publicId: string; name: string; type: string; year: string; url: string;
+    }>>;
+  }, []);
 
   const filteredShirts = useMemo(() => {
     let shirts: any[] = [];
