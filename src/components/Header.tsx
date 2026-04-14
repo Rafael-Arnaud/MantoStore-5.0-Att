@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { Search, Menu, X } from "lucide-react";
-import { motion, AnimatePresence } from "framer-motion";
+import { Search, MessageCircle, Instagram } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 
 interface HeaderProps {
@@ -9,104 +8,65 @@ interface HeaderProps {
 }
 
 const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
   return (
     <header className="sticky top-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
-      <div className="container flex h-16 items-center justify-between md:h-20">
-        <div className="flex items-center gap-3">
-          <img src={logo} alt="Manto Store" className="h-12 w-12 rounded-full object-cover md:h-14 md:w-14" />
-          <span className="font-heading text-lg font-bold tracking-wide text-foreground md:text-xl">
+      <div className="container flex h-16 items-center justify-between gap-4 md:h-20">
+        <div className="flex shrink-0 items-center gap-3">
+          <img src={logo} alt="Manto Store" className="h-10 w-10 rounded-full object-cover md:h-12 md:w-12" />
+          <span className="hidden font-heading text-lg font-bold tracking-wide text-foreground sm:block md:text-xl">
             MANTO <span className="text-gradient-gold">STORE</span>
           </span>
         </div>
 
-        <nav className="hidden items-center gap-8 md:flex">
-          {["Início", "Camisas", "Galeria", "Copa 2026", "Contato"].map((item) => (
-            <a
-              key={item}
-              href={`#${item.toLowerCase().replace(" ", "")}`}
-              className="font-body text-sm font-medium text-muted-foreground transition-colors hover:text-primary"
-            >
-              {item}
-            </a>
-          ))}
-        </nav>
+        <div className="flex max-w-xl flex-1 items-center justify-center">
+          <div className="relative w-full max-w-md">
+            <input
+              type="text"
+              className="w-full rounded-full bg-secondary/50 border border-gold-subtle/30 px-10 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary/50"
+              placeholder="Buscar camisas..."
+              value={searchQuery}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                onSearch(e.target.value);
+              }}
+            />
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" size={16} />
+          </div>
+        </div>
 
-        <div className="flex items-center gap-3">
-          <AnimatePresence>
-            {searchOpen && (
-              <motion.input
-                initial={{ width: 0, opacity: 0 }}
-                animate={{ width: 200, opacity: 1 }}
-                exit={{ width: 0, opacity: 0 }}
-                className="rounded-full bg-secondary px-4 py-2 text-sm text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-1 focus:ring-primary"
-                placeholder="Buscar camisas..."
-                value={searchQuery}
-                onChange={(e) => {
-                  setSearchQuery(e.target.value);
-                  onSearch(e.target.value);
-                }}
-                autoFocus
-              />
-            )}
-          </AnimatePresence>
-          <button
-            onClick={() => setSearchOpen(!searchOpen)}
-            className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+        <div className="flex shrink-0 items-center gap-2 md:gap-4">
+          <a
+            href="https://wa.me/5500000000000"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-whatsapp"
+            aria-label="WhatsApp"
           >
-            <Search size={18} />
-          </button>
-
+            <MessageCircle size={20} />
+          </a>
+          <a
+            href="https://www.instagram.com/mantostore.importados"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            aria-label="Instagram"
+          >
+            <Instagram size={20} />
+          </a>
           <button
             onClick={onRequestClick}
-            className="hidden rounded-full bg-gradient-gold px-5 py-2 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground transition-all hover:shadow-[var(--shadow-gold)] md:block"
+            className="hidden rounded-full bg-gradient-gold px-4 py-2 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground transition-all hover:shadow-[var(--shadow-gold)] sm:block md:px-5 md:text-xs"
           >
             Solicitar Manto
           </button>
-
-          <button
-            onClick={() => setMenuOpen(!menuOpen)}
-            className="rounded-full p-2 text-muted-foreground md:hidden"
-          >
-            {menuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </div>
       </div>
-
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            className="overflow-hidden border-t border-gold-subtle md:hidden"
-          >
-            <div className="container flex flex-col gap-4 py-4">
-              {["Início", "Camisas", "Galeria", "Copa 2026", "Contato"].map((item) => (
-                <a
-                  key={item}
-                  href={`#${item.toLowerCase().replace(" ", "")}`}
-                  className="font-body text-sm text-muted-foreground"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  {item}
-                </a>
-              ))}
-              <button
-                onClick={() => { onRequestClick(); setMenuOpen(false); }}
-                className="rounded-full bg-gradient-gold px-5 py-2.5 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground"
-              >
-                Solicitar Manto
-              </button>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </header>
   );
 };
+
+export default Header;
 
 export default Header;
