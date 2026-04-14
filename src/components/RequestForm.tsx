@@ -5,14 +5,14 @@ import { X, ShoppingBag } from "lucide-react";
 interface RequestFormProps {
   open: boolean;
   onClose: () => void;
-  initialProduct?: string;
+  initialProduct?: { name: string; year?: string };
 }
 
 const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [step, setStep] = useState(1);
   const [formData, setFormData] = useState({
-    manto: initialProduct || "",
-    ano: "",
+    manto: initialProduct?.name || "",
+    ano: initialProduct?.year || "",
     tamanho: "",
     personalizar: null as "sim" | "não" | null,
     nome: "",
@@ -23,8 +23,8 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     if (open) {
       setStep(1);
       setFormData({
-        manto: initialProduct || "",
-        ano: "",
+        manto: initialProduct?.name || "",
+        ano: initialProduct?.year || "",
         tamanho: "",
         personalizar: null,
         nome: "",
