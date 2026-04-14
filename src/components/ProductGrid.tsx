@@ -14,9 +14,10 @@ const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
 
 interface ProductGridProps {
   searchQuery: string;
+  onRequestClick: (productName: string) => void;
 }
 
-const ProductGrid = ({ searchQuery }: ProductGridProps) => {
+const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
   const [activeCategory, setActiveCategory] = useState<Category>("todas");
   const [visibleCount, setVisibleCount] = useState(20);
 
