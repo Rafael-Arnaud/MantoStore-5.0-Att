@@ -329,6 +329,14 @@
       "type": "Home",
       "year": "2025/26",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Barcelona_2526_Home_Jersey_S-4XL"
+    },
+    {
+      "id": "city_home_25",
+      "publicId": "city-front",
+      "name": "Manchester City 2024/25 - Home",
+      "type": "Home",
+      "year": "2024/25",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/city-front"
     }
   ],
   "copa2026": [
@@ -491,6 +499,22 @@
       "type": "Home",
       "year": "2026",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/france-home-front"
+    },
+    {
+      "id": "arg_home_24",
+      "publicId": "argentina-front",
+      "name": "Argentina 2024 - Home",
+      "type": "Home",
+      "year": "2024",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/argentina-front"
+    },
+    {
+      "id": "japan_home_24",
+      "publicId": "japan-front",
+      "name": "Japão 2024 - Home",
+      "type": "Home",
+      "year": "2024",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/japan-front"
     }
   ]
 }
