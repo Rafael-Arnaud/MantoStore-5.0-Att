@@ -59,6 +59,12 @@ const HeroSection = ({ onRequestClick }: HeroSectionProps) => {
             >
               Ver Coleção
             </a>
+            <a
+              href="#galeria"
+              className="rounded-full border border-gold-subtle px-8 py-3.5 font-heading text-sm font-bold uppercase tracking-wider text-muted-foreground transition-colors hover:border-primary hover:text-primary hover:bg-primary/5"
+            >
+              Ver Galeria
+            </a>
           </div>
 
           {/* Stats */}
