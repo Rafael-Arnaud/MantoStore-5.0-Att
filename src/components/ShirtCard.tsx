@@ -19,6 +19,7 @@ interface ShirtCardProps {
 
 const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
   const [imageError, setImageError] = useState(false);
+  const [isZoomed, setIsZoomed] = useState(false);
 
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
 
