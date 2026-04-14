@@ -61,7 +61,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             R$ {price}
           </span>
           <button 
-            onClick={() => onRequestClick(shirt.name)}
+            onClick={() => onRequestClick(shirt.name, shirt.year)}
             className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
           >
             <ShoppingBag size={12} />
