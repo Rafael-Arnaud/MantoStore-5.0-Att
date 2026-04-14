@@ -23,7 +23,7 @@ const Footer = () => {
               <li className="cursor-pointer transition-colors hover:text-primary">Brasileirão</li>
               <li className="cursor-pointer transition-colors hover:text-primary">LaLiga</li>
               <li className="cursor-pointer transition-colors hover:text-primary">Copa 2026</li>
-              <li className="cursor-pointer transition-colors hover:text-primary underline decoration-gold-subtle underline-offset-4">Lista de Imagens</li>
+              
 
             </ul>
           </div>
@@ -32,7 +32,9 @@ const Footer = () => {
             <h4 className="mb-4 font-heading text-xs font-bold uppercase tracking-widest text-primary">Redes Sociais</h4>
             <div className="flex gap-3">
               <a
-                href="#"
+                href="https://www.instagram.com/mantostore.importados"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-subtle text-muted-foreground transition-all hover:border-primary hover:text-primary"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
@@ -40,7 +42,9 @@ const Footer = () => {
                 </svg>
               </a>
               <a
-                href="#"
+                href="https://wa.me/558185402833"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-gold-subtle text-whatsapp transition-all hover:border-whatsapp hover:bg-whatsapp hover:text-primary-foreground"
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">

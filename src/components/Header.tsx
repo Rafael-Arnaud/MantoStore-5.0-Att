@@ -46,7 +46,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
 
         <div className="flex shrink-0 items-center gap-2 md:gap-4">
           <a
-            href="https://wa.me/5500000000000"
+            href="https://wa.me/558185402833"
             target="_blank"
             rel="noopener noreferrer"
             className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-whatsapp"
