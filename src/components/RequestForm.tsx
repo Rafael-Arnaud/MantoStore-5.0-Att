@@ -23,6 +23,9 @@ const RequestForm = ({ open, onClose }: RequestFormProps) => {
   };
 
   const handleWhatsApp = () => {
+    if (!formData.categoria || !formData.time || !formData.tamanho) {
+      return;
+    }
     const msg = `Olá! Gostaria de solicitar um manto:\n\n` +
       `📂 Categoria: ${formData.categoria}\n` +
       `⚽ Time: ${formData.time}\n` +
@@ -30,7 +33,9 @@ const RequestForm = ({ open, onClose }: RequestFormProps) => {
       (formData.nome ? `✍️ Nome: ${formData.nome}\n` : "") +
       (formData.numero ? `🔢 Número: ${formData.numero}\n` : "") +
       (formData.observacoes ? `📝 Obs: ${formData.observacoes}` : "");
-    window.open(`https://wa.me/5500000000000?text=${encodeURIComponent(msg)}`, "_blank");
+    
+    const whatsappUrl = `https://wa.me/5500000000000?text=${encodeURIComponent(msg)}`;
+    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     onClose();
   };
 
@@ -171,7 +176,8 @@ const RequestForm = ({ open, onClose }: RequestFormProps) => {
               {step < 3 ? (
                 <button
                   onClick={() => setStep(step + 1)}
-                  className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground"
+                  disabled={(step === 1 && (!formData.categoria || !formData.time)) || (step === 2 && !formData.tamanho)}
+                  className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
                 >
                   Próximo
                 </button>
