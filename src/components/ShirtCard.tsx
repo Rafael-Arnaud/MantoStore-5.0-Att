@@ -16,7 +16,7 @@ interface ShirtCardProps {
   index: number;
 }
 
-const ShirtCard = ({ shirt, index }: ShirtCardProps) => {
+const ShirtCard = memo(({ shirt, index }: ShirtCardProps) => {
   const [imageError, setImageError] = useState(false);
 
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
@@ -42,6 +42,7 @@ const ShirtCard = ({ shirt, index }: ShirtCardProps) => {
             className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
             onError={() => setImageError(true)}
             loading="lazy"
+            decoding="async"
           />
         )}
         <span className="absolute left-3 top-3 rounded-full bg-gradient-gold px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
@@ -66,6 +67,8 @@ const ShirtCard = ({ shirt, index }: ShirtCardProps) => {
       </div>
     </motion.div>
   );
-};
+});
+
+ShirtCard.displayName = "ShirtCard";
 
 export default ShirtCard;
