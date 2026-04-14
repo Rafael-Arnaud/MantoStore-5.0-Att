@@ -411,6 +411,22 @@
       "type": "Goalkeeper",
       "year": "2000s",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/Brazil_2002_Goalkeeper_Black_Jersey_S-XXL"
+    },
+    {
+      "id": "brasil_home_26",
+      "publicId": "brasil-home-front",
+      "name": "Brasil 2026 - Home",
+      "type": "Home",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/brasil-home-front"
+    },
+    {
+      "id": "brasil_away_26",
+      "publicId": "brasil-away-front",
+      "name": "Brasil 2026 - Away",
+      "type": "Away",
+      "year": "2026",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/brasil-away-front"
     }
   ]
 }
