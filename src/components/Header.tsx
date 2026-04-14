@@ -24,7 +24,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
         </div>
 
         <nav className="hidden items-center gap-8 md:flex">
-          {["Início", "Camisas", "Copa 2026", "Contato"].map((item) => (
+          {["Início", "Camisas", "Galeria", "Copa 2026", "Contato"].map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase().replace(" ", "")}`}
