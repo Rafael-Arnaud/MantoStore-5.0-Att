@@ -9,18 +9,30 @@ import Footer from "@/components/Footer";
 const Index = () => {
   const [searchQuery, setSearchQuery] = useState("");
   const [formOpen, setFormOpen] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<string | undefined>();
 
-  const handleOpenForm = useCallback(() => setFormOpen(true), []);
-  const handleCloseForm = useCallback(() => setFormOpen(false), []);
+  const handleOpenForm = useCallback((productName?: string) => {
+    setSelectedProduct(productName);
+    setFormOpen(true);
+  }, []);
+
+  const handleCloseForm = useCallback(() => {
+    setFormOpen(false);
+    setSelectedProduct(undefined);
+  }, []);
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Header onSearch={setSearchQuery} onRequestClick={handleOpenForm} />
-      <HeroSection onRequestClick={handleOpenForm} />
-      <ProductGrid searchQuery={searchQuery} />
+      <Header onSearch={setSearchQuery} onRequestClick={() => handleOpenForm()} />
+      <HeroSection onRequestClick={() => handleOpenForm()} />
+      <ProductGrid searchQuery={searchQuery} onRequestClick={handleOpenForm} />
       <GallerySection />
       <Footer />
-      <RequestForm open={formOpen} onClose={handleCloseForm} />
+      <RequestForm 
+        open={formOpen} 
+        onClose={handleCloseForm} 
+        initialProduct={selectedProduct} 
+      />
     </div>
   );
 };

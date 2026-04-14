@@ -14,9 +14,10 @@ interface Shirt {
 interface ShirtCardProps {
   shirt: Shirt;
   index: number;
+  onRequestClick: (productName: string) => void;
 }
 
-const ShirtCard = memo(({ shirt, index }: ShirtCardProps) => {
+const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
   const [imageError, setImageError] = useState(false);
 
   const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
@@ -59,9 +60,12 @@ const ShirtCard = memo(({ shirt, index }: ShirtCardProps) => {
           <span className="font-heading text-lg font-bold text-primary">
             R$ {price}
           </span>
-          <button className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground">
+          <button 
+            onClick={() => onRequestClick(shirt.name)}
+            className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
+          >
             <ShoppingBag size={12} />
-            Comprar
+            Solicitar Manto
           </button>
         </div>
       </div>
