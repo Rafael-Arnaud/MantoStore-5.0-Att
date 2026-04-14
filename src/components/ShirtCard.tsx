@@ -60,9 +60,12 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
           <span className="font-heading text-lg font-bold text-primary">
             R$ {price}
           </span>
-          <button className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground">
+          <button 
+            onClick={() => onRequestClick(shirt.name)}
+            className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
+          >
             <ShoppingBag size={12} />
-            Comprar
+            Solicitar Manto
           </button>
         </div>
       </div>
