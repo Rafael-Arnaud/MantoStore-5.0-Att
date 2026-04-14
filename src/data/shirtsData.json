@@ -151,6 +151,22 @@
       "type": "Home",
       "year": "2024/25",
       "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2425_Corinthians_home_all_sponsors_S-4XL"
+    },
+    {
+      "id": "vasco_home_25",
+      "publicId": "2526_Vasco_Home_S-4XL",
+      "name": "Vasco 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Vasco_Home_S-4XL"
+    },
+    {
+      "id": "cruzeiro_home_25",
+      "publicId": "2526_Cruzeiro_Home_S-4XL",
+      "name": "Cruzeiro 2025/26 - Home",
+      "type": "Home",
+      "year": "2025/26",
+      "url": "https://res.cloudinary.com/drvnhj6p2/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/2526_Cruzeiro_Home_S-4XL"
     }
   ],
   "laliga": [
