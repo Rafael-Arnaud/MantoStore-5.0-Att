@@ -38,20 +38,6 @@ async function sync() {
 
     console.log(`Found ${allResources.length} resources.`);
 
-    // Read existing data
-    let existingData: Record<string, any[]> = {};
-    if (fs.existsSync(DATA_FILE)) {
-      existingData = JSON.parse(fs.readFileSync(DATA_FILE, 'utf-8'));
-    }
-
-    // Flatten existing data to check for duplicates by public_id
-    const existingPublicIds = new Map();
-    Object.entries(existingData).forEach(([cat, items]) => {
-      items.forEach(item => {
-        existingPublicIds.set(item.publicId, { ...item, category: cat });
-      });
-    });
-
      const newProducts: any[] = allResources.map(resource => {
        const publicId = resource.public_id;
        const folder = resource.asset_folder || resource.folder || '';
