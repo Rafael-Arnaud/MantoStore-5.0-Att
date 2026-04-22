@@ -1,6 +1,7 @@
 import { useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { ShoppingBag, X, ZoomIn } from "lucide-react";
+ import { ShoppingBag, X, ZoomIn } from "lucide-react";
+ import { buildCloudinaryUrl } from "@/utils/cloudinary";
 
  export interface Shirt {
    id?: string;
@@ -27,14 +28,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
     document.body.style.overflow = val ? "hidden" : "unset";
   };
 
-   const CLOUDINARY_BASE_URL = "https://res.cloudinary.com/drvnhj6p2/image/upload/";
-   
-  const rawImage = shirt.image || (shirt as any).url || "";
-  const imageUrl = rawImage
-    ? (rawImage.startsWith('http')
-        ? rawImage
-        : `${CLOUDINARY_BASE_URL}${rawImage.replace(/\.[^/.]+$/, "")}`)
-    : "";
+   const imageUrl = buildCloudinaryUrl(shirt.image || (shirt as any).url);
  
    const shirtName = shirt.team || shirt.title || "Camisa de Time";
    const formattedPrice = (shirt.price || (299.9 + (index * 17) % 150)).toFixed(2).replace(".", ",");
