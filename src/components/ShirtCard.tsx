@@ -29,9 +29,12 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
 
    const CLOUDINARY_BASE_URL = "https://res.cloudinary.com/drvnhj6p2/image/upload/";
    
-   const imageUrl = shirt.image.startsWith('http') 
-     ? shirt.image 
-     : `${CLOUDINARY_BASE_URL}${shirt.image.replace(/\.[^/.]+$/, "")}`; // Remove extension if present
+  const rawImage = shirt.image || (shirt as any).url || "";
+  const imageUrl = rawImage
+    ? (rawImage.startsWith('http')
+        ? rawImage
+        : `${CLOUDINARY_BASE_URL}${rawImage.replace(/\.[^/.]+$/, "")}`)
+    : "";
  
    const shirtName = shirt.team || shirt.title || "Camisa de Time";
    const formattedPrice = (shirt.price || (299.9 + (index * 17) % 150)).toFixed(2).replace(".", ",");
