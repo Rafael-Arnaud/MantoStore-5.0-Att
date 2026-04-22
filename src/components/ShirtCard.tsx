@@ -2,14 +2,15 @@ import { useState, memo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ShoppingBag, X, ZoomIn } from "lucide-react";
 
-interface Shirt {
-  id: string;
-  publicId: string;
-  name: string;
-  type: string;
-  year: string;
-  url: string;
-}
+ export interface Shirt {
+   id?: string;
+   team?: string;
+   title?: string;
+   competition?: string;
+   year: string;
+   image: string;
+   price?: number;
+ }
 
 interface ShirtCardProps {
   shirt: Shirt;
@@ -26,7 +27,14 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
     document.body.style.overflow = val ? "hidden" : "unset";
   };
 
-  const price = (299.9 + (index * 17) % 150).toFixed(2).replace(".", ",");
+   const CLOUDINARY_BASE_URL = "https://res.cloudinary.com/drvnhj6p2/image/upload/";
+   
+   const imageUrl = shirt.image.startsWith('http') 
+     ? shirt.image 
+     : `${CLOUDINARY_BASE_URL}${shirt.image.replace(/\.[^/.]+$/, "")}`; // Remove extension if present
+ 
+   const shirtName = shirt.team || shirt.title || "Camisa de Time";
+   const formattedPrice = (shirt.price || (299.9 + (index * 17) % 150)).toFixed(2).replace(".", ",");
 
   return (
     <>
@@ -49,8 +57,8 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
               onClick={() => toggleZoom(true)}
             >
               <img
-                src={shirt.url}
-                alt={shirt.name}
+               src={imageUrl}
+               alt={shirtName}
                 className="h-full w-full object-contain transition-transform duration-500 group-hover:scale-105"
                 onError={() => setImageError(true)}
                 loading="lazy"
@@ -64,21 +72,21 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             </div>
           )}
           <span className="absolute left-3 top-3 rounded-full bg-gradient-gold px-3 py-1 font-heading text-[10px] font-bold uppercase tracking-wider text-primary-foreground">
-            {shirt.type}
+             {shirt.competition || "Manto"}
           </span>
         </div>
 
         <div className="flex flex-col gap-2 p-4">
           <h3 className="line-clamp-2 font-heading text-sm font-semibold leading-tight text-foreground">
-            {shirt.name}
+             {shirtName}
           </h3>
           <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
           <div className="mt-1 flex items-center justify-between">
             <span className="font-heading text-lg font-bold text-primary">
-              R$ {price}
+               R$ {formattedPrice}
             </span>
             <button
-              onClick={() => onRequestClick(shirt.name, shirt.year)}
+               onClick={() => onRequestClick(shirtName, shirt.year)}
               className="flex items-center gap-1.5 rounded-full border border-primary bg-transparent px-3 py-1.5 font-heading text-[10px] font-bold uppercase tracking-wider text-primary transition-all hover:bg-primary hover:text-primary-foreground"
             >
               <ShoppingBag size={12} />
@@ -112,8 +120,8 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
             </motion.button>
 
             <motion.img
-              src={shirt.url}
-              alt={shirt.name}
+               src={imageUrl}
+               alt={shirtName}
               initial={{ scale: 0.7, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.7, opacity: 0 }}
@@ -129,7 +137,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
               className="absolute bottom-10 left-0 right-0 px-6 text-center"
             >
               <h3 className="font-heading text-xl font-bold text-white md:text-2xl">
-                {shirt.name}
+                 {shirtName}
               </h3>
               <p className="font-body text-gold-subtle">{shirt.year}</p>
             </motion.div>

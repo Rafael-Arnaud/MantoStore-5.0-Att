@@ -1,46 +1,58 @@
 import { useState, useMemo, useEffect } from "react";
 import { motion } from "framer-motion";
 import ShirtCard from "./ShirtCard";
-import shirtsData from "@/data/shirtsData.json";
-
-type Category = "todas" | "brasileirao" | "laliga" | "copa2026";
-
-const CATEGORIES: { key: Category; label: string; emoji: string }[] = [
-  { key: "todas", label: "Todas as Camisas", emoji: "👕" },
-  { key: "brasileirao", label: "Brasileirão", emoji: "🇧🇷" },
-  { key: "laliga", label: "LaLiga", emoji: "🇪🇸" },
-  { key: "copa2026", label: "Copa 2026", emoji: "🏆" },
-];
+ import productsData from "../../products.json";
+ import type { Shirt } from "./ShirtCard";
+ 
+ interface CategoryConfig {
+   key: string;
+   label: string;
+   emoji: string;
+ }
 
 interface ProductGridProps {
   searchQuery: string;
   onRequestClick: (productName: string, year?: string) => void;
 }
 
-const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
-  const [activeCategory, setActiveCategory] = useState<Category>("todas");
-  const [visibleCount, setVisibleCount] = useState(20);
-
-  const data = useMemo(() => {
-    const { outras, ...rest } = shirtsData as any;
-    return rest as Record<Exclude<Category, "todas">, Array<{
-      id: string; publicId: string; name: string; type: string; year: string; url: string;
-    }>>;
-  }, []);
-
-  const filteredShirts = useMemo(() => {
-    let shirts: any[] = [];
-    if (activeCategory === "todas") {
-      shirts = Object.values(data).flat();
-    } else {
-      shirts = data[activeCategory] || [];
-    }
-
-    if (!searchQuery) return shirts;
-    return shirts.filter((s) =>
-      s.name.toLowerCase().includes(searchQuery.toLowerCase())
-    );
-  }, [activeCategory, searchQuery, data]);
+ const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
+   const [activeCategory, setActiveCategory] = useState<string>("todas");
+   const [visibleCount, setVisibleCount] = useState(20);
+ 
+   const products = productsData as Shirt[];
+ 
+   const CATEGORIES = useMemo(() => {
+     const cats: CategoryConfig[] = [{ key: "todas", label: "Todas as Camisas", emoji: "👕" }];
+     const competitions = Array.from(new Set(products.map(p => p.competition).filter(Boolean)));
+     
+     competitions.forEach(comp => {
+       let emoji = "⚽";
+       if (comp?.toLowerCase().includes("brasil")) emoji = "🇧🇷";
+       if (comp?.toLowerCase().includes("liga")) emoji = "🇪🇸";
+       if (comp?.toLowerCase().includes("copa")) emoji = "🏆";
+       if (comp?.toLowerCase().includes("premier")) emoji = "🏴󠁧󠁢󠁥󠁮󠁧󠁿";
+       
+       cats.push({ key: comp!, label: comp!, emoji });
+     });
+     
+     return cats;
+   }, [products]);
+ 
+   const filteredShirts = useMemo(() => {
+     let shirts = products;
+     
+     if (activeCategory !== "todas") {
+       shirts = shirts.filter(s => s.competition === activeCategory);
+     }
+ 
+     if (!searchQuery) return shirts;
+     
+     const q = searchQuery.toLowerCase();
+     return shirts.filter((s) => {
+       const name = (s.team || s.title || "").toLowerCase();
+       return name.includes(q) || s.competition?.toLowerCase().includes(q);
+     });
+   }, [activeCategory, searchQuery, products]);
 
   useEffect(() => {
     setVisibleCount(20);
@@ -91,7 +103,7 @@ const ProductGrid = ({ searchQuery, onRequestClick }: ProductGridProps) => {
         {/* Grid */}
         <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 lg:gap-6">
           {displayed.map((shirt, i) => (
-            <ShirtCard key={shirt.id} shirt={shirt} index={i} onRequestClick={onRequestClick} />
+             <ShirtCard key={shirt.id || i} shirt={shirt} index={i} onRequestClick={onRequestClick} />
           ))}
         </div>
 
