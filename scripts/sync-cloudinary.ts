@@ -17,7 +17,7 @@ cloudinary.config({
   api_secret: apiSecret,
 });
 
-const DATA_FILE = path.join(process.cwd(), 'src/data/shirtsData.json');
+ const DATA_FILE = path.join(process.cwd(), 'products.json');
 
 async function sync() {
   try {
@@ -52,64 +52,40 @@ async function sync() {
       });
     });
 
-    const newData: Record<string, any[]> = {
-      brasileirao: [],
-      laliga: [],
-      copa2026: [],
-      outras: []
-    };
+     const newProducts: any[] = allResources.map(resource => {
+       const publicId = resource.public_id;
+       const folder = resource.asset_folder || resource.folder || '';
+       
+       let competition = 'Outras';
+       if (folder.toLowerCase().includes('brasileirao')) competition = 'Brasileirão';
+       else if (folder.toLowerCase().includes('laliga')) competition = 'LaLiga';
+       else if (folder.toLowerCase().includes('copa2026') || folder.toLowerCase().includes('nationalteams')) competition = 'Copa 2026';
+       else if (folder.toLowerCase().includes('premier')) competition = 'Premier League';
 
-    allResources.forEach(resource => {
-      const publicId = resource.public_id;
-      const folder = resource.asset_folder || resource.folder || '';
-      
-      let category = 'outras';
-      if (folder.includes('Brasileirao')) category = 'brasileirao';
-      else if (folder.includes('LaLiga')) category = 'laliga';
-      else if (folder.includes('Copa2026') || folder.includes('NationalTeams')) category = 'copa2026';
+       // Try to extract year and team name from publicId
+       const parts = publicId.split('_');
+       let year = '2024/25';
+       let teamParts = parts;
 
-      // Use existing item if found, otherwise create new
-      const existingItem = existingPublicIds.get(publicId);
-      
-      if (existingItem) {
-        // Keep existing category if it matches one of our targets
-        const finalCategory = newData[existingItem.category] ? existingItem.category : category;
-        if (!newData[finalCategory]) newData[finalCategory] = [];
-        newData[finalCategory].push({
-          ...existingItem,
-          url: `https://res.cloudinary.com/${cloudName}/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/${publicId}`
-        });
-      } else {
-        // Extract name and year from publicId as best as possible
-        // Example: 2526_Flamengo_Home_All_Sponsors_S-4XL
-        const parts = publicId.split('_');
-        let year = '2025/26';
-        if (parts[0] && parts[0].length === 4 && !isNaN(Number(parts[0]))) {
-           year = parts[0].startsWith('2') ? parts[0].slice(0,2) + '/' + parts[0].slice(2) : parts[0];
-        }
-        
-        const name = publicId.replace(/_/g, ' ').replace(/-/g, ' ');
-        
-        newData[category].push({
-          id: resource.asset_id,
-          publicId: publicId,
-          name: name,
-          type: "Camisa",
-          year: year,
-          url: `https://res.cloudinary.com/${cloudName}/image/upload/q_auto,f_auto,c_fill,g_center,h_600,w_450/${publicId}`
-        });
-      }
-    });
+       if (parts[0] && (parts[0].length === 4 || parts[0].length === 2) && !isNaN(Number(parts[0]))) {
+         year = parts[0].length === 4 ? `${parts[0].slice(0,2)}/${parts[0].slice(2)}` : `20${parts[0]}`;
+         teamParts = parts.slice(1);
+       }
 
-    // Remove empty categories
-    Object.keys(newData).forEach(key => {
-      if (newData[key].length === 0 && !['brasileirao', 'laliga', 'copa2026'].includes(key)) {
-        delete newData[key];
-      }
-    });
+       const team = teamParts.join(' ').replace(/-/g, ' ');
 
-    fs.writeFileSync(DATA_FILE, JSON.stringify(newData, null, 2));
-    console.log('Successfully updated src/data/shirtsData.json');
+       return {
+         id: resource.asset_id,
+         team: team,
+         year: year,
+         competition: competition,
+         image: publicId,
+         price: 299.90
+       };
+     });
+
+     fs.writeFileSync(DATA_FILE, JSON.stringify(newProducts, null, 2));
+     console.log(`Successfully updated products.json with ${newProducts.length} items.`);
 
   } catch (error) {
     console.error('Error during sync:', error);
