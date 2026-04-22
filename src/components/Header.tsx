@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Search, MessageCircle, Instagram } from "lucide-react";
+import { Search, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { useNavigate } from "react-router-dom";
 
