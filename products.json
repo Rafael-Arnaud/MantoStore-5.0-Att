@@ -1,16 +1,352 @@
 [
   {
-    "team": "Flamengo",
+    "team": "Flamengo 2025/26 - Home",
     "year": "2025/26",
     "competition": "Brasileirão",
-    "image": "2526_Flamengo_Home_All_Sponsors_S-4XL.jpg",
-    "price": 299.90
+    "image": "2526_Flamengo_Home_All_Sponsors_S-4XL",
+    "price": 299.9
   },
   {
-    "team": "Real Madrid",
+    "team": "Flamengo 2025/26 - Away",
     "year": "2025/26",
-    "competition": "LaLiga",
-    "image": "Real_Madrid_2526_Home_Jersey_S-4XL.jpg",
-    "price": 349.90
+    "competition": "Brasileirão",
+    "image": "2526_Flamengo_away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Grêmio 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Women_Gremio_Home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Women_Flamengo_Special_Edition_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Santos_home_all_sponsors_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2024/25 - Away",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Santos_away_all_sponsors_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2024/25 - Third",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_kids_flamengo_Third_size_16-28",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2024/25 - Away",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_kids_flamengo_away_size_16-28",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2024/25 - Pre-match",
+    "year": "2024/25",
+    "competition": "Pre-match",
+    "image": "2425_Flamengo_Pre-match_Suit_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2024/25 - Away",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Flamengo_away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2023/24 - Away",
+    "year": "2023/24",
+    "competition": "Brasileirão",
+    "image": "2324_Flamengo_third_away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Palmeiras 2025 - Casual",
+    "year": "2025",
+    "competition": "Casual",
+    "image": "25_26_Palmeiras_Windbreaker_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "Santos_2526_Home_Player_Version_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2025/26 - Away",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "Santos_2526_Away_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2010s - Home",
+    "year": "2010s",
+    "competition": "Brasileirão",
+    "image": "Santos_2013_Home_Player_Version_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Santos 2025 - Retro",
+    "year": "2025",
+    "competition": "Retro",
+    "image": "Retro_Santos_Commemorative_Edition_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Flamengo 2025/26 - Player Home",
+    "year": "2025/26",
+    "competition": "Player",
+    "image": "Flamengo_2526_Player_Version_Home_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Palmeiras 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "Palmeiras_2425_Home_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Corinthians 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "2425_Corinthians_home_all_sponsors_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Vasco 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Vasco_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Cruzeiro 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Cruzeiro_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Internacional 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Brazil_Internacional_Home_All_Sponsor_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Grêmio 2025/26 - Third",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Gremio_third_away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Cruzeiro 2025/26 - Away",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Cruzeiro_away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Atlético-MG 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Atletico_Mineiro_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "São Paulo 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Sao_Paulo_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Corinthians 2025/26 - Away",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Corinthians_Away_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Bahia 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Bahia_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Fortaleza 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Fortaleza_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2008 - Retro",
+    "year": "2008",
+    "competition": "Retro",
+    "image": "Retro_Barcelona_0809_UEFA_Champions_League_Home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2020s - Home",
+    "year": "2020s",
+    "competition": "Brasileirão",
+    "image": "2021_Barcelona_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2020s - Away",
+    "year": "2020s",
+    "competition": "Brasileirão",
+    "image": "2021_Barcelona_away_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2003/04 - Retro",
+    "year": "2003/04",
+    "competition": "Retro",
+    "image": "Retro_0304_Barcelona_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2025 - Home",
+    "year": "2025",
+    "competition": "Brasileirão",
+    "image": "18-19_Barcelona_home",
+    "price": 299.9
+  },
+  {
+    "team": "Real Madrid 90s - Away",
+    "year": "90s",
+    "competition": "Brasileirão",
+    "image": "Retro_Real_Madrid_9899_away_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Real Madrid 90s - Away",
+    "year": "90s",
+    "competition": "Brasileirão",
+    "image": "Retro_Real_Madrid_9798_Third_away_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Real Madrid 90s - Retro",
+    "year": "90s",
+    "competition": "Retro",
+    "image": "Retro_Real_Madrid_9798_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Celta 2025 - Retro",
+    "year": "2025",
+    "competition": "Retro",
+    "image": "Retro_0204_Celta_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 90s - Away",
+    "year": "90s",
+    "competition": "Brasileirão",
+    "image": "1920_Barcelona_third_away_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Atlético Madrid 90s - Retro",
+    "year": "90s",
+    "competition": "Retro",
+    "image": "Retro_Atletico_Madrid_9596_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2016/17 - Retro",
+    "year": "2016/17",
+    "competition": "Retro",
+    "image": "Retro_Barcelona_1617_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2014/15 - Retro",
+    "year": "2014/15",
+    "competition": "Retro",
+    "image": "Retro_Barcelona_1415_home_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Atlético Madrid 2004/05 - Away",
+    "year": "2004/05",
+    "competition": "Brasileirão",
+    "image": "Retro_0405_Atletico_Madrid_away_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Real Madrid 2011/12 - Goalkeeper",
+    "year": "2011/12",
+    "competition": "Goalkeeper",
+    "image": "Vintage_Real_Madrid_1112_Goalkeeper_Black_S-XXL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 90s - Retro",
+    "year": "90s",
+    "competition": "Retro",
+    "image": "Retro1920_Barcelona_home",
+    "price": 299.9
+  },
+  {
+    "team": "Real Madrid 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "Real_Madrid_2526_Home_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Barcelona 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "Barcelona_2526_Home_Jersey_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Manchester City 2024/25 - Home",
+    "year": "2024/25",
+    "competition": "Brasileirão",
+    "image": "city-front",
+    "price": 299.9
+  },
+  {
+    "team": "Sevilla 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Sevilla_Home_S-4XL",
+    "price": 299.9
+  },
+  {
+    "team": "Atlético Madrid 2025/26 - Home",
+    "year": "2025/26",
+    "competition": "Brasileirão",
+    "image": "2526_Atletico_Madrid_Home_S-4XL",
+    "price": 299.9
   }
 ]
