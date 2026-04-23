@@ -31,7 +31,8 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
    const imageUrl = buildCloudinaryUrl(shirt.image || (shirt as any).url);
  
    const shirtName = shirt.team || shirt.title || "Camisa de Time";
-    const formattedPrice = (shirt.price || 150).toFixed(2).replace(".", ",");
+    const isRetro = shirtName.toLowerCase().includes("retro");
+    const formattedPrice = isRetro ? "Consultar" : `R$ ${(shirt.price || 150).toFixed(2).replace(".", ",")}`;
 
   return (
     <>
@@ -79,8 +80,8 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
           </h3>
           <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
           <div className="mt-1 flex items-center justify-between">
-            <span className="font-heading text-lg font-bold text-primary">
-               R$ {formattedPrice}
+            <span className={`font-heading ${isRetro ? "text-sm" : "text-lg"} font-bold text-primary`}>
+               {formattedPrice}
             </span>
             <button
                onClick={() => onRequestClick(shirtName, shirt.year)}
