@@ -80,7 +80,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
           </h3>
           <p className="font-body text-xs text-muted-foreground">{shirt.year}</p>
           <div className="mt-1 flex items-center justify-between">
-            <span className={`font-heading ${isRetro ? "text-sm" : "text-lg"} font-bold text-primary`}>
+            <span className="font-heading text-lg font-bold text-primary">
                {formattedPrice}
             </span>
             <button
