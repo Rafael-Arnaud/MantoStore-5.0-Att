@@ -23,6 +23,14 @@ interface ProductGridProps {
  
    const CATEGORIES = useMemo(() => {
      const cats: CategoryConfig[] = [{ key: "todas", label: "Todas as Camisas", emoji: "👕" }];
+    
+    // Calculate counts
+    const counts = products.reduce((acc: Record<string, number>, p) => {
+      if (p.competition) acc[p.competition] = (acc[p.competition] || 0) + 1;
+      return acc;
+    }, {});
+    const total = products.length;
+
     // Fixed order — only show categories that actually have products
     const ORDER: { key: string; emoji: string }[] = [
       { key: "Brasileirão", emoji: "🇧🇷" },
@@ -31,9 +39,16 @@ interface ProductGridProps {
       { key: "Copa 2026", emoji: "🏆" },
       { key: "Outras", emoji: "⚽" },
     ];
+
     const available = new Set(products.map(p => p.competition).filter(Boolean));
+    
+    // Update 'Todas' label with count
+    cats[0].label = `Todas (${total})`;
+
     ORDER.forEach(({ key, emoji }) => {
-      if (available.has(key)) cats.push({ key, label: key, emoji });
+      if (available.has(key)) {
+        cats.push({ key, label: `${key} (${counts[key] || 0})`, emoji });
+      }
     });
      
      return cats;
