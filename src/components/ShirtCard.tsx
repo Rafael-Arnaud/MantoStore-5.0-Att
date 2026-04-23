@@ -31,7 +31,7 @@ const ShirtCard = memo(({ shirt, index, onRequestClick }: ShirtCardProps) => {
    const imageUrl = buildCloudinaryUrl(shirt.image || (shirt as any).url);
  
    const shirtName = shirt.team || shirt.title || "Camisa de Time";
-   const formattedPrice = (shirt.price || (299.9 + (index * 17) % 150)).toFixed(2).replace(".", ",");
+    const formattedPrice = (shirt.price || 150).toFixed(2).replace(".", ",");
 
   return (
     <>
