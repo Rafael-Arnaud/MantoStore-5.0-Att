@@ -3,7 +3,7 @@ import { motion, useScroll, useTransform, useSpring } from "framer-motion";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import ProductGrid from "@/components/ProductGrid";
-import GallerySection from "@/components/GallerySection";
+import ReviewsSection from "@/components/ReviewsSection";
 import RequestForm from "@/components/RequestForm";
 import Footer from "@/components/Footer";
 
@@ -106,14 +106,7 @@ const Index = () => {
             <ProductGrid searchQuery={searchQuery} onRequestClick={handleOpenForm} />
           </motion.div>
           
-          <motion.div
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            viewport={{ once: true, margin: "-100px" }}
-          >
-            <GallerySection />
-          </motion.div>
+          <ReviewsSection />
         </div>
 
           <Footer />

@@ -20,11 +20,9 @@ const Footer = () => {
           <div>
             <h4 className="mb-4 font-heading text-xs font-bold uppercase tracking-widest text-primary">Categorias</h4>
             <ul className="space-y-2 font-body text-sm text-muted-foreground">
-              <li className="cursor-pointer transition-colors hover:text-primary">Brasileirão</li>
-              <li className="cursor-pointer transition-colors hover:text-primary">LaLiga</li>
-              <li className="cursor-pointer transition-colors hover:text-primary">Copa 2026</li>
-              
-
+              <li><a href="#camisas" className="transition-colors hover:text-primary">Nossa Coleção</a></li>
+              <li><a href="#avaliacoes" className="transition-colors hover:text-primary">Avaliações</a></li>
+              <li><a href="#contato" className="transition-colors hover:text-primary">Contato</a></li>
             </ul>
           </div>
 
