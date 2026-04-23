@@ -23,17 +23,18 @@ interface ProductGridProps {
  
    const CATEGORIES = useMemo(() => {
      const cats: CategoryConfig[] = [{ key: "todas", label: "Todas as Camisas", emoji: "👕" }];
-     const competitions = Array.from(new Set(products.map(p => p.competition).filter(Boolean)));
-     
-     competitions.forEach(comp => {
-       let emoji = "⚽";
-       if (comp?.toLowerCase().includes("brasil")) emoji = "🇧🇷";
-       if (comp?.toLowerCase().includes("liga")) emoji = "🇪🇸";
-       if (comp?.toLowerCase().includes("copa")) emoji = "🏆";
-       if (comp?.toLowerCase().includes("premier")) emoji = "🏴󠁧󠁢󠁥󠁮󠁧󠁿";
-       
-       cats.push({ key: comp!, label: comp!, emoji });
-     });
+    // Fixed order — only show categories that actually have products
+    const ORDER: { key: string; emoji: string }[] = [
+      { key: "Brasileirão", emoji: "🇧🇷" },
+      { key: "LaLiga", emoji: "🇪🇸" },
+      { key: "Premier League", emoji: "🏴󠁧󠁢󠁥󠁮󠁧󠁿" },
+      { key: "Copa 2026", emoji: "🏆" },
+      { key: "Outras", emoji: "⚽" },
+    ];
+    const available = new Set(products.map(p => p.competition).filter(Boolean));
+    ORDER.forEach(({ key, emoji }) => {
+      if (available.has(key)) cats.push({ key, label: key, emoji });
+    });
      
      return cats;
    }, [products]);
