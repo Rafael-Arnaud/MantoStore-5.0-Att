@@ -6,37 +6,46 @@
 
 @layer base {
   :root {
-    --background: 0 0% 0%;
-    --foreground: 0 0% 98%;
+    --background: 216 50% 10%;
+    --foreground: 0 0% 100%;
 
-    --card: 0 0% 3%;
-    --card-foreground: 0 0% 98%;
+    --card: 213 52% 13%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 3%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 213 52% 13%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 15 100% 50%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 43 65% 52%;
+    --primary-foreground: 216 50% 10%;
 
-    --secondary: 0 0% 9%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 216 40% 16%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 63.9%;
+    --muted: 216 30% 20%;
+    --muted-foreground: 215 15% 55%;
 
-    --accent: 15 100% 50%;
-    --accent-foreground: 0 0% 100%;
+    --accent: 43 65% 52%;
+    --accent-foreground: 216 50% 10%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 15 100% 50%;
+    --border: 43 65% 52% / 0.15;
+    --input: 216 40% 16%;
+    --ring: 43 65% 52%;
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
 
+    --gold: 43 65% 52%;
+    --gold-light: 43 55% 65%;
+    --navy: 216 50% 10%;
+    --navy-light: 213 52% 13%;
     --whatsapp: 142 70% 49%;
+
+    --gradient-gold: linear-gradient(135deg, hsl(43 65% 52%), hsl(43 55% 65%));
+    --gradient-navy: linear-gradient(180deg, hsl(216 50% 10%), hsl(213 52% 8%));
+    --shadow-gold: 0 4px 30px hsl(43 65% 52% / 0.2);
+    --shadow-card: 0 8px 32px hsl(0 0% 0% / 0.3);
 
     --sidebar-background: 216 50% 10%;
     --sidebar-foreground: 0 0% 100%;
