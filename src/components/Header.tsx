@@ -1,7 +1,8 @@
 import { useState } from "react";
-import { Search, MessageCircle, Instagram } from "lucide-react";
+import { Search, MessageCircle, Instagram, Sun, Moon } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { useNavigate } from "react-router-dom";
+import { useTheme } from "@/hooks/use-theme";
 
 interface HeaderProps {
   onSearch: (query: string) => void;
@@ -11,6 +12,7 @@ interface HeaderProps {
 const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
@@ -45,6 +47,13 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
         </div>
 
         <div className="flex shrink-0 items-center gap-2 md:gap-4">
+          <button
+            onClick={toggleTheme}
+            className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
+            aria-label={theme === "dark" ? "Ativar modo claro" : "Ativar modo escuro"}
+          >
+            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
           <a
             href="https://wa.me/558185402833"
             target="_blank"
