@@ -1,3 +1,6 @@
+    --shadow-gold: 0 10px 30px -5px hsl(43 65% 52% / 0.3);
+    --shadow-card: 0 10px 40px -10px hsl(216 50% 10% / 0.1);
+    --glow-gold: 43 65% 52% / 0.15;
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap');
 
 @tailwind base;
@@ -89,6 +92,8 @@
     --sidebar-accent-foreground: 0 0% 100%;
     --sidebar-border: 43 65% 52% / 0.15;
     --sidebar-ring: 43 65% 52%;
+    --shadow-card: 0 20px 50px -12px hsl(0 0% 0% / 0.5);
+    --glow-gold: 43 65% 52% / 0.3;
   }
 }
 
@@ -123,7 +128,7 @@
   }
 
   .glow-gold {
-    box-shadow: 0 0 40px hsl(43 65% 52% / 0.15);
+    box-shadow: 0 0 40px hsl(var(--glow-gold));
   }
 }
 
