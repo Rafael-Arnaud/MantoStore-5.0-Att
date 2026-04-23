@@ -1,6 +1,5 @@
-import { useState, useEffect } from "react";
-import { Search, MessageCircle, Instagram, Sun, Moon } from "lucide-react";
-import { useTheme } from "next-themes";
+import { useState } from "react";
+import { Search, MessageCircle, Instagram } from "lucide-react";
 import logo from "@/assets/logo.jpeg";
 import { useNavigate } from "react-router-dom";
 
@@ -12,10 +11,6 @@ interface HeaderProps {
 const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
-  const { theme, setTheme } = useTheme();
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => setMounted(true), []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-gold-subtle bg-background/95 backdrop-blur-md">
@@ -49,16 +44,7 @@ const Header = ({ onSearch, onRequestClick }: HeaderProps) => {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-1 md:gap-4">
-          {mounted && (
-            <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="rounded-full p-2 text-muted-foreground transition-colors hover:bg-secondary hover:text-primary"
-              aria-label="Alternar tema"
-            >
-              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
-            </button>
-          )}
+        <div className="flex shrink-0 items-center gap-2 md:gap-4">
           <a
             href="https://wa.me/558185402833"
             target="_blank"
