@@ -40,8 +40,12 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleWhatsApp = () => {
+  const handleWhatsApp = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
     if (!formData.manto || !formData.tamanho) {
+      console.error("Campos obrigatórios faltando:", { manto: formData.manto, tamanho: formData.tamanho });
       return;
     }
     
@@ -57,7 +61,13 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
       `Personalização: ${personalizacaoStr}`;
     
     const whatsappUrl = `https://wa.me/558185402833?text=${encodeURIComponent(msg)}`;
-    window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    
+    // Tenta abrir em nova aba. Se falhar (bloqueio de popup), tenta na mesma aba.
+    const newWindow = window.open(whatsappUrl, "_blank", "noopener,noreferrer");
+    if (!newWindow || newWindow.closed || typeof newWindow.closed === "undefined") {
+      window.location.href = whatsappUrl;
+    }
+    
     onClose();
   };
 
@@ -340,8 +350,9 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 )
               ) : (
                 <button
+                  type="button"
                   onClick={handleWhatsApp}
-                  className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                  className="relative z-[110] flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
                 >
                   Solicitar via WhatsApp
                 </button>
