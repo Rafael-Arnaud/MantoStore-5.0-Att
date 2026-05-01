@@ -65,11 +65,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     const isRetro = formData.manto.toLowerCase().includes("retro");
     
     if (step === 1) {
-      if (isRetro) {
-        setStep(3); // Skip version for retro
-      } else {
-        setStep(2);
-      }
+      setStep(2);
     } else if (step === 2) {
       setStep(3);
     } else if (step === 3) {
