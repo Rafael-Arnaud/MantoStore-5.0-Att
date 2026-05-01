@@ -13,6 +13,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   const [formData, setFormData] = useState({
     manto: initialProduct?.name || "",
     ano: initialProduct?.year || "",
+    versao: "" as "Jogador" | "Torcedor" | "",
     tamanho: "",
     personalizar: null as "sim" | "não" | null,
     nome: "",
@@ -22,9 +23,11 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   useEffect(() => {
     if (open) {
       setStep(1);
+      const isRetro = initialProduct?.name?.toLowerCase().includes("retro");
       setFormData({
         manto: initialProduct?.name || "",
         ano: initialProduct?.year || "",
+        versao: isRetro ? "Torcedor" : "",
         tamanho: "",
         personalizar: null,
         nome: "",
@@ -43,12 +46,13 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
     }
     
     const personalizacaoStr = formData.personalizar === "sim" 
-      ? `Sim\nNome: ${formData.nome}\nNúmero: ${formData.numero}`
+      ? `Sim (Nome: ${formData.nome}, Número: ${formData.numero})`
       : "Não";
     
     const msg = `Olá! Tenho interesse em um manto:\n\n` +
       `Manto: ${formData.manto}\n` +
       `Ano: ${formData.ano}\n` +
+      `Versão: ${formData.versao}\n` +
       `Tamanho: ${formData.tamanho}\n` +
       `Personalização: ${personalizacaoStr}`;
     
@@ -58,16 +62,36 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
   };
 
   const nextStep = () => {
-    if (step === 3 && formData.personalizar === "não") {
-      setStep(5);
+    const isRetro = formData.manto.toLowerCase().includes("retro");
+    
+    if (step === 1) {
+      if (isRetro) {
+        setStep(3); // Skip version for retro
+      } else {
+        setStep(2);
+      }
+    } else if (step === 2) {
+      setStep(3);
+    } else if (step === 3) {
+      setStep(4);
+    } else if (step === 4) {
+      if (formData.personalizar === "não") {
+        setStep(6);
+      } else {
+        setStep(5);
+      }
     } else {
       setStep(step + 1);
     }
   };
 
   const prevStep = () => {
-    if (step === 5 && formData.personalizar === "não") {
-      setStep(3);
+    const isRetro = formData.manto.toLowerCase().includes("retro");
+
+    if (step === 3 && isRetro) {
+      setStep(1);
+    } else if (step === 6 && formData.personalizar === "não") {
+      setStep(4);
     } else {
       setStep(step - 1);
     }
@@ -102,7 +126,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
 
             {/* Progress */}
             <div className="flex gap-1.5 px-6 pt-4">
-              {[1, 2, 3, 4, 5].map((s) => (
+              {[1, 2, 3, 4, 5, 6].map((s) => (
                 <div
                   key={s}
                   className={`h-1 flex-1 rounded-full transition-colors ${
@@ -145,6 +169,46 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
               {step === 2 && (
                 <div className="flex flex-col gap-4">
                   <div>
+                    <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
+                      Escolha a versão do manto
+                    </label>
+                    <div className="flex gap-4 pt-2">
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, versao: "Jogador" });
+                          nextStep();
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.versao === "Jogador"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">JOGADOR</span>
+                        <span className="text-[10px] text-muted-foreground">Ajuste atlético</span>
+                      </button>
+                      <button
+                        onClick={() => {
+                          setFormData({ ...formData, versao: "Torcedor" });
+                          nextStep();
+                        }}
+                        className={`flex-1 rounded-xl border p-6 text-center transition-all ${
+                          formData.versao === "Torcedor"
+                            ? "border-primary bg-primary/10 text-primary"
+                            : "border-gold-subtle hover:border-primary"
+                        }`}
+                      >
+                        <span className="block font-heading text-lg font-bold">TORCEDOR</span>
+                        <span className="text-[10px] text-muted-foreground">Corte padrão</span>
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {step === 3 && (
+                <div className="flex flex-col gap-4">
+                  <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
                       Tamanho
                     </label>
@@ -167,7 +231,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 3 && (
+              {step === 4 && (
                 <div className="flex flex-col gap-4">
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground text-center">
@@ -191,7 +255,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                       <button
                         onClick={() => {
                           setFormData({ ...formData, personalizar: "não", nome: "", numero: "" });
-                          setStep(5);
+                          setStep(6);
                         }}
                         className={`flex-1 rounded-xl border p-6 text-center transition-all ${
                           formData.personalizar === "não"
@@ -207,7 +271,7 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 4 && (
+              {step === 5 && (
                 <div className="flex flex-col gap-4">
                   <div>
                     <label className="mb-1.5 block font-heading text-xs font-semibold uppercase tracking-wider text-muted-foreground">
@@ -236,13 +300,14 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                 </div>
               )}
 
-              {step === 5 && (
+              {step === 6 && (
                 <div className="flex flex-col gap-4">
                   <div className="rounded-lg border border-gold-subtle bg-background p-4">
                     <h4 className="mb-2 font-heading text-sm font-bold text-foreground">Resumo do seu Manto</h4>
                     <div className="space-y-1 font-body text-sm text-muted-foreground">
                       <p>Manto: <span className="text-foreground">{formData.manto || "—"}</span></p>
                       <p>Ano: <span className="text-foreground">{formData.ano || "—"}</span></p>
+                      <p>Versão: <span className="text-foreground">{formData.versao || "—"}</span></p>
                       <p>Tamanho: <span className="text-foreground">{formData.tamanho || "—"}</span></p>
                       <p>Personalização: <span className="text-foreground">
                         {formData.personalizar === "sim" 
@@ -267,11 +332,11 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   Voltar
                 </button>
               )}
-              {step !== 3 && (
-                step < 5 ? (
+              {step !== 2 && step !== 4 && (
+                step < 6 ? (
                   <button
                     onClick={nextStep}
-                    disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 2 && !formData.tamanho) || (step === 4 && (!formData.nome || !formData.numero))}
+                    disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 3 && !formData.tamanho) || (step === 5 && (!formData.nome || !formData.numero))}
                     className="flex-1 rounded-full bg-gradient-gold py-3 font-heading text-xs font-bold uppercase tracking-wider text-primary-foreground disabled:opacity-50"
                   >
                     Próximo
