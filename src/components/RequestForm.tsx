@@ -328,8 +328,8 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   Voltar
                 </button>
               )}
-              {step !== 2 && step !== 4 && (
-                step < 6 ? (
+              {step < 6 ? (
+                (step !== 2 && step !== 4) && (
                   <button
                     onClick={nextStep}
                     disabled={(step === 1 && (!formData.manto || !formData.ano)) || (step === 3 && !formData.tamanho) || (step === 5 && (!formData.nome || !formData.numero))}
@@ -337,14 +337,14 @@ const RequestForm = ({ open, onClose, initialProduct }: RequestFormProps) => {
                   >
                     Próximo
                   </button>
-                ) : (
-                  <button
-                    onClick={handleWhatsApp}
-                    className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
-                  >
-                    Solicitar via WhatsApp
-                  </button>
                 )
+              ) : (
+                <button
+                  onClick={handleWhatsApp}
+                  className="flex-1 rounded-full bg-[#25D366] py-3 font-heading text-xs font-bold uppercase tracking-wider text-white transition-opacity hover:opacity-90"
+                >
+                  Solicitar via WhatsApp
+                </button>
               )}
             </div>
           </motion.div>
